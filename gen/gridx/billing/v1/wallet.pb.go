@@ -197,6 +197,58 @@ func (WithdrawalStatus) EnumDescriptor() ([]byte, []int) {
 	return file_gridx_billing_v1_wallet_proto_rawDescGZIP(), []int{2}
 }
 
+type TransactionStatus int32
+
+const (
+	TransactionStatus_TRANSACTION_STATUS_UNSPECIFIED TransactionStatus = 0
+	// A deposit waiting for payment, or a withdrawal waiting to be paid out. It
+	// has no ledger entry yet, so entry_id, journal_id and balance_after are unset.
+	TransactionStatus_TRANSACTION_STATUS_PENDING TransactionStatus = 1
+	// Recorded in the ledger.
+	TransactionStatus_TRANSACTION_STATUS_COMPLETED TransactionStatus = 2
+)
+
+// Enum value maps for TransactionStatus.
+var (
+	TransactionStatus_name = map[int32]string{
+		0: "TRANSACTION_STATUS_UNSPECIFIED",
+		1: "TRANSACTION_STATUS_PENDING",
+		2: "TRANSACTION_STATUS_COMPLETED",
+	}
+	TransactionStatus_value = map[string]int32{
+		"TRANSACTION_STATUS_UNSPECIFIED": 0,
+		"TRANSACTION_STATUS_PENDING":     1,
+		"TRANSACTION_STATUS_COMPLETED":   2,
+	}
+)
+
+func (x TransactionStatus) Enum() *TransactionStatus {
+	p := new(TransactionStatus)
+	*p = x
+	return p
+}
+
+func (x TransactionStatus) String() string {
+	return protoimpl.X.EnumStringOf(x.Descriptor(), protoreflect.EnumNumber(x))
+}
+
+func (TransactionStatus) Descriptor() protoreflect.EnumDescriptor {
+	return file_gridx_billing_v1_wallet_proto_enumTypes[3].Descriptor()
+}
+
+func (TransactionStatus) Type() protoreflect.EnumType {
+	return &file_gridx_billing_v1_wallet_proto_enumTypes[3]
+}
+
+func (x TransactionStatus) Number() protoreflect.EnumNumber {
+	return protoreflect.EnumNumber(x)
+}
+
+// Deprecated: Use TransactionStatus.Descriptor instead.
+func (TransactionStatus) EnumDescriptor() ([]byte, []int) {
+	return file_gridx_billing_v1_wallet_proto_rawDescGZIP(), []int{3}
+}
+
 // All amounts are minor units: 1 credit = 100 units.
 type Wallet struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
@@ -1163,9 +1215,12 @@ func (x *ListWithdrawalsResponse) GetNextPageToken() string {
 }
 
 type ListTransactionsRequest struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	PageSize      int32                  `protobuf:"varint,1,opt,name=page_size,json=pageSize,proto3" json:"page_size,omitempty"`
-	PageToken     string                 `protobuf:"bytes,2,opt,name=page_token,json=pageToken,proto3" json:"page_token,omitempty"`
+	state     protoimpl.MessageState `protogen:"open.v1"`
+	PageSize  int32                  `protobuf:"varint,1,opt,name=page_size,json=pageSize,proto3" json:"page_size,omitempty"`
+	PageToken string                 `protobuf:"bytes,2,opt,name=page_token,json=pageToken,proto3" json:"page_token,omitempty"`
+	// Only transactions of this type: DEPOSIT, WITHDRAWAL, TRADE_SETTLEMENT or
+	// ADJUSTMENT. Empty returns every type.
+	Type          string `protobuf:"bytes,3,opt,name=type,proto3" json:"type,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -1214,14 +1269,27 @@ func (x *ListTransactionsRequest) GetPageToken() string {
 	return ""
 }
 
+func (x *ListTransactionsRequest) GetType() string {
+	if x != nil {
+		return x.Type
+	}
+	return ""
+}
+
+// One entry in the wallet's history. ListTransactions returns them newest first.
 type TransactionItem struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	EntryId       int64                  `protobuf:"varint,1,opt,name=entry_id,json=entryId,proto3" json:"entry_id,omitempty"`
-	JournalId     string                 `protobuf:"bytes,2,opt,name=journal_id,json=journalId,proto3" json:"journal_id,omitempty"`
-	Type          string                 `protobuf:"bytes,3,opt,name=type,proto3" json:"type,omitempty"` // DEPOSIT | WITHDRAWAL | TRADE_SETTLEMENT | ADJUSTMENT
-	Amount        int64                  `protobuf:"varint,4,opt,name=amount,proto3" json:"amount,omitempty"`
-	BalanceAfter  int64                  `protobuf:"varint,5,opt,name=balance_after,json=balanceAfter,proto3" json:"balance_after,omitempty"`
-	CreatedAt     *timestamppb.Timestamp `protobuf:"bytes,6,opt,name=created_at,json=createdAt,proto3" json:"created_at,omitempty"`
+	state     protoimpl.MessageState `protogen:"open.v1"`
+	EntryId   int64                  `protobuf:"varint,1,opt,name=entry_id,json=entryId,proto3" json:"entry_id,omitempty"`
+	JournalId string                 `protobuf:"bytes,2,opt,name=journal_id,json=journalId,proto3" json:"journal_id,omitempty"`
+	Type      string                 `protobuf:"bytes,3,opt,name=type,proto3" json:"type,omitempty"` // DEPOSIT | WITHDRAWAL | TRADE_SETTLEMENT | ADJUSTMENT
+	// Signed: positive into the wallet, negative out of it.
+	Amount int64 `protobuf:"varint,4,opt,name=amount,proto3" json:"amount,omitempty"`
+	// The wallet total after this entry. Only set when COMPLETED.
+	BalanceAfter int64                  `protobuf:"varint,5,opt,name=balance_after,json=balanceAfter,proto3" json:"balance_after,omitempty"`
+	CreatedAt    *timestamppb.Timestamp `protobuf:"bytes,6,opt,name=created_at,json=createdAt,proto3" json:"created_at,omitempty"`
+	Status       TransactionStatus      `protobuf:"varint,7,opt,name=status,proto3,enum=gridx.billing.v1.TransactionStatus" json:"status,omitempty"`
+	// What the transaction is for: the deposit, withdrawal or trade id.
+	ReferenceId   string `protobuf:"bytes,8,opt,name=reference_id,json=referenceId,proto3" json:"reference_id,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -1296,6 +1364,20 @@ func (x *TransactionItem) GetCreatedAt() *timestamppb.Timestamp {
 		return x.CreatedAt
 	}
 	return nil
+}
+
+func (x *TransactionItem) GetStatus() TransactionStatus {
+	if x != nil {
+		return x.Status
+	}
+	return TransactionStatus_TRANSACTION_STATUS_UNSPECIFIED
+}
+
+func (x *TransactionItem) GetReferenceId() string {
+	if x != nil {
+		return x.ReferenceId
+	}
+	return ""
 }
 
 type ListTransactionsResponse struct {
@@ -1434,11 +1516,12 @@ const file_gridx_billing_v1_wallet_proto_rawDesc = "" +
 	"page_token\x18\x02 \x01(\tR\tpageToken\"\x81\x01\n" +
 	"\x17ListWithdrawalsResponse\x12>\n" +
 	"\vwithdrawals\x18\x01 \x03(\v2\x1c.gridx.billing.v1.WithdrawalR\vwithdrawals\x12&\n" +
-	"\x0fnext_page_token\x18\x02 \x01(\tR\rnextPageToken\"U\n" +
+	"\x0fnext_page_token\x18\x02 \x01(\tR\rnextPageToken\"i\n" +
 	"\x17ListTransactionsRequest\x12\x1b\n" +
 	"\tpage_size\x18\x01 \x01(\x05R\bpageSize\x12\x1d\n" +
 	"\n" +
-	"page_token\x18\x02 \x01(\tR\tpageToken\"\xd7\x01\n" +
+	"page_token\x18\x02 \x01(\tR\tpageToken\x12\x12\n" +
+	"\x04type\x18\x03 \x01(\tR\x04type\"\xb7\x02\n" +
 	"\x0fTransactionItem\x12\x19\n" +
 	"\bentry_id\x18\x01 \x01(\x03R\aentryId\x12\x1d\n" +
 	"\n" +
@@ -1447,7 +1530,9 @@ const file_gridx_billing_v1_wallet_proto_rawDesc = "" +
 	"\x06amount\x18\x04 \x01(\x03R\x06amount\x12#\n" +
 	"\rbalance_after\x18\x05 \x01(\x03R\fbalanceAfter\x129\n" +
 	"\n" +
-	"created_at\x18\x06 \x01(\v2\x1a.google.protobuf.TimestampR\tcreatedAt\"\x89\x01\n" +
+	"created_at\x18\x06 \x01(\v2\x1a.google.protobuf.TimestampR\tcreatedAt\x12;\n" +
+	"\x06status\x18\a \x01(\x0e2#.gridx.billing.v1.TransactionStatusR\x06status\x12!\n" +
+	"\freference_id\x18\b \x01(\tR\vreferenceId\"\x89\x01\n" +
 	"\x18ListTransactionsResponse\x12E\n" +
 	"\ftransactions\x18\x01 \x03(\v2!.gridx.billing.v1.TransactionItemR\ftransactions\x12&\n" +
 	"\x0fnext_page_token\x18\x02 \x01(\tR\rnextPageToken*{\n" +
@@ -1471,7 +1556,11 @@ const file_gridx_billing_v1_wallet_proto_rawDesc = "" +
 	"\x16WITHDRAWAL_STATUS_PAID\x10\x03\x12\x1e\n" +
 	"\x1aWITHDRAWAL_STATUS_REJECTED\x10\x04\x12\x1f\n" +
 	"\x1bWITHDRAWAL_STATUS_CANCELLED\x10\x05\x12\x1c\n" +
-	"\x18WITHDRAWAL_STATUS_FAILED\x10\x062\xc3\x06\n" +
+	"\x18WITHDRAWAL_STATUS_FAILED\x10\x06*y\n" +
+	"\x11TransactionStatus\x12\"\n" +
+	"\x1eTRANSACTION_STATUS_UNSPECIFIED\x10\x00\x12\x1e\n" +
+	"\x1aTRANSACTION_STATUS_PENDING\x10\x01\x12 \n" +
+	"\x1cTRANSACTION_STATUS_COMPLETED\x10\x022\xc3\x06\n" +
 	"\rWalletService\x12T\n" +
 	"\tGetWallet\x12\".gridx.billing.v1.GetWalletRequest\x1a#.gridx.billing.v1.GetWalletResponse\x12i\n" +
 	"\x10ListTransactions\x12).gridx.billing.v1.ListTransactionsRequest\x1a*.gridx.billing.v1.ListTransactionsResponse\x12r\n" +
@@ -1495,75 +1584,77 @@ func file_gridx_billing_v1_wallet_proto_rawDescGZIP() []byte {
 	return file_gridx_billing_v1_wallet_proto_rawDescData
 }
 
-var file_gridx_billing_v1_wallet_proto_enumTypes = make([]protoimpl.EnumInfo, 3)
+var file_gridx_billing_v1_wallet_proto_enumTypes = make([]protoimpl.EnumInfo, 4)
 var file_gridx_billing_v1_wallet_proto_msgTypes = make([]protoimpl.MessageInfo, 21)
 var file_gridx_billing_v1_wallet_proto_goTypes = []any{
 	(WalletStatus)(0),                   // 0: gridx.billing.v1.WalletStatus
 	(DepositStatus)(0),                  // 1: gridx.billing.v1.DepositStatus
 	(WithdrawalStatus)(0),               // 2: gridx.billing.v1.WithdrawalStatus
-	(*Wallet)(nil),                      // 3: gridx.billing.v1.Wallet
-	(*GetWalletRequest)(nil),            // 4: gridx.billing.v1.GetWalletRequest
-	(*GetWalletResponse)(nil),           // 5: gridx.billing.v1.GetWalletResponse
-	(*DepositIntent)(nil),               // 6: gridx.billing.v1.DepositIntent
-	(*CreateDepositIntentRequest)(nil),  // 7: gridx.billing.v1.CreateDepositIntentRequest
-	(*CreateDepositIntentResponse)(nil), // 8: gridx.billing.v1.CreateDepositIntentResponse
-	(*ConfirmDepositRequest)(nil),       // 9: gridx.billing.v1.ConfirmDepositRequest
-	(*ConfirmDepositResponse)(nil),      // 10: gridx.billing.v1.ConfirmDepositResponse
-	(*GetDepositRequest)(nil),           // 11: gridx.billing.v1.GetDepositRequest
-	(*GetDepositResponse)(nil),          // 12: gridx.billing.v1.GetDepositResponse
-	(*Withdrawal)(nil),                  // 13: gridx.billing.v1.Withdrawal
-	(*RequestWithdrawalRequest)(nil),    // 14: gridx.billing.v1.RequestWithdrawalRequest
-	(*RequestWithdrawalResponse)(nil),   // 15: gridx.billing.v1.RequestWithdrawalResponse
-	(*CancelWithdrawalRequest)(nil),     // 16: gridx.billing.v1.CancelWithdrawalRequest
-	(*CancelWithdrawalResponse)(nil),    // 17: gridx.billing.v1.CancelWithdrawalResponse
-	(*ListWithdrawalsRequest)(nil),      // 18: gridx.billing.v1.ListWithdrawalsRequest
-	(*ListWithdrawalsResponse)(nil),     // 19: gridx.billing.v1.ListWithdrawalsResponse
-	(*ListTransactionsRequest)(nil),     // 20: gridx.billing.v1.ListTransactionsRequest
-	(*TransactionItem)(nil),             // 21: gridx.billing.v1.TransactionItem
-	(*ListTransactionsResponse)(nil),    // 22: gridx.billing.v1.ListTransactionsResponse
-	nil,                                 // 23: gridx.billing.v1.ConfirmDepositRequest.HeadersEntry
-	(*timestamppb.Timestamp)(nil),       // 24: google.protobuf.Timestamp
+	(TransactionStatus)(0),              // 3: gridx.billing.v1.TransactionStatus
+	(*Wallet)(nil),                      // 4: gridx.billing.v1.Wallet
+	(*GetWalletRequest)(nil),            // 5: gridx.billing.v1.GetWalletRequest
+	(*GetWalletResponse)(nil),           // 6: gridx.billing.v1.GetWalletResponse
+	(*DepositIntent)(nil),               // 7: gridx.billing.v1.DepositIntent
+	(*CreateDepositIntentRequest)(nil),  // 8: gridx.billing.v1.CreateDepositIntentRequest
+	(*CreateDepositIntentResponse)(nil), // 9: gridx.billing.v1.CreateDepositIntentResponse
+	(*ConfirmDepositRequest)(nil),       // 10: gridx.billing.v1.ConfirmDepositRequest
+	(*ConfirmDepositResponse)(nil),      // 11: gridx.billing.v1.ConfirmDepositResponse
+	(*GetDepositRequest)(nil),           // 12: gridx.billing.v1.GetDepositRequest
+	(*GetDepositResponse)(nil),          // 13: gridx.billing.v1.GetDepositResponse
+	(*Withdrawal)(nil),                  // 14: gridx.billing.v1.Withdrawal
+	(*RequestWithdrawalRequest)(nil),    // 15: gridx.billing.v1.RequestWithdrawalRequest
+	(*RequestWithdrawalResponse)(nil),   // 16: gridx.billing.v1.RequestWithdrawalResponse
+	(*CancelWithdrawalRequest)(nil),     // 17: gridx.billing.v1.CancelWithdrawalRequest
+	(*CancelWithdrawalResponse)(nil),    // 18: gridx.billing.v1.CancelWithdrawalResponse
+	(*ListWithdrawalsRequest)(nil),      // 19: gridx.billing.v1.ListWithdrawalsRequest
+	(*ListWithdrawalsResponse)(nil),     // 20: gridx.billing.v1.ListWithdrawalsResponse
+	(*ListTransactionsRequest)(nil),     // 21: gridx.billing.v1.ListTransactionsRequest
+	(*TransactionItem)(nil),             // 22: gridx.billing.v1.TransactionItem
+	(*ListTransactionsResponse)(nil),    // 23: gridx.billing.v1.ListTransactionsResponse
+	nil,                                 // 24: gridx.billing.v1.ConfirmDepositRequest.HeadersEntry
+	(*timestamppb.Timestamp)(nil),       // 25: google.protobuf.Timestamp
 }
 var file_gridx_billing_v1_wallet_proto_depIdxs = []int32{
 	0,  // 0: gridx.billing.v1.Wallet.status:type_name -> gridx.billing.v1.WalletStatus
-	24, // 1: gridx.billing.v1.Wallet.updated_at:type_name -> google.protobuf.Timestamp
-	3,  // 2: gridx.billing.v1.GetWalletResponse.wallet:type_name -> gridx.billing.v1.Wallet
+	25, // 1: gridx.billing.v1.Wallet.updated_at:type_name -> google.protobuf.Timestamp
+	4,  // 2: gridx.billing.v1.GetWalletResponse.wallet:type_name -> gridx.billing.v1.Wallet
 	1,  // 3: gridx.billing.v1.DepositIntent.status:type_name -> gridx.billing.v1.DepositStatus
-	24, // 4: gridx.billing.v1.DepositIntent.expires_at:type_name -> google.protobuf.Timestamp
-	24, // 5: gridx.billing.v1.DepositIntent.created_at:type_name -> google.protobuf.Timestamp
-	6,  // 6: gridx.billing.v1.CreateDepositIntentResponse.deposit:type_name -> gridx.billing.v1.DepositIntent
-	23, // 7: gridx.billing.v1.ConfirmDepositRequest.headers:type_name -> gridx.billing.v1.ConfirmDepositRequest.HeadersEntry
+	25, // 4: gridx.billing.v1.DepositIntent.expires_at:type_name -> google.protobuf.Timestamp
+	25, // 5: gridx.billing.v1.DepositIntent.created_at:type_name -> google.protobuf.Timestamp
+	7,  // 6: gridx.billing.v1.CreateDepositIntentResponse.deposit:type_name -> gridx.billing.v1.DepositIntent
+	24, // 7: gridx.billing.v1.ConfirmDepositRequest.headers:type_name -> gridx.billing.v1.ConfirmDepositRequest.HeadersEntry
 	1,  // 8: gridx.billing.v1.ConfirmDepositResponse.status:type_name -> gridx.billing.v1.DepositStatus
-	6,  // 9: gridx.billing.v1.GetDepositResponse.deposit:type_name -> gridx.billing.v1.DepositIntent
+	7,  // 9: gridx.billing.v1.GetDepositResponse.deposit:type_name -> gridx.billing.v1.DepositIntent
 	2,  // 10: gridx.billing.v1.Withdrawal.status:type_name -> gridx.billing.v1.WithdrawalStatus
-	24, // 11: gridx.billing.v1.Withdrawal.created_at:type_name -> google.protobuf.Timestamp
-	24, // 12: gridx.billing.v1.Withdrawal.updated_at:type_name -> google.protobuf.Timestamp
-	13, // 13: gridx.billing.v1.RequestWithdrawalResponse.withdrawal:type_name -> gridx.billing.v1.Withdrawal
-	13, // 14: gridx.billing.v1.CancelWithdrawalResponse.withdrawal:type_name -> gridx.billing.v1.Withdrawal
-	13, // 15: gridx.billing.v1.ListWithdrawalsResponse.withdrawals:type_name -> gridx.billing.v1.Withdrawal
-	24, // 16: gridx.billing.v1.TransactionItem.created_at:type_name -> google.protobuf.Timestamp
-	21, // 17: gridx.billing.v1.ListTransactionsResponse.transactions:type_name -> gridx.billing.v1.TransactionItem
-	4,  // 18: gridx.billing.v1.WalletService.GetWallet:input_type -> gridx.billing.v1.GetWalletRequest
-	20, // 19: gridx.billing.v1.WalletService.ListTransactions:input_type -> gridx.billing.v1.ListTransactionsRequest
-	7,  // 20: gridx.billing.v1.WalletService.CreateDepositIntent:input_type -> gridx.billing.v1.CreateDepositIntentRequest
-	9,  // 21: gridx.billing.v1.WalletService.ConfirmDeposit:input_type -> gridx.billing.v1.ConfirmDepositRequest
-	11, // 22: gridx.billing.v1.WalletService.GetDeposit:input_type -> gridx.billing.v1.GetDepositRequest
-	14, // 23: gridx.billing.v1.WalletService.RequestWithdrawal:input_type -> gridx.billing.v1.RequestWithdrawalRequest
-	16, // 24: gridx.billing.v1.WalletService.CancelWithdrawal:input_type -> gridx.billing.v1.CancelWithdrawalRequest
-	18, // 25: gridx.billing.v1.WalletService.ListWithdrawals:input_type -> gridx.billing.v1.ListWithdrawalsRequest
-	5,  // 26: gridx.billing.v1.WalletService.GetWallet:output_type -> gridx.billing.v1.GetWalletResponse
-	22, // 27: gridx.billing.v1.WalletService.ListTransactions:output_type -> gridx.billing.v1.ListTransactionsResponse
-	8,  // 28: gridx.billing.v1.WalletService.CreateDepositIntent:output_type -> gridx.billing.v1.CreateDepositIntentResponse
-	10, // 29: gridx.billing.v1.WalletService.ConfirmDeposit:output_type -> gridx.billing.v1.ConfirmDepositResponse
-	12, // 30: gridx.billing.v1.WalletService.GetDeposit:output_type -> gridx.billing.v1.GetDepositResponse
-	15, // 31: gridx.billing.v1.WalletService.RequestWithdrawal:output_type -> gridx.billing.v1.RequestWithdrawalResponse
-	17, // 32: gridx.billing.v1.WalletService.CancelWithdrawal:output_type -> gridx.billing.v1.CancelWithdrawalResponse
-	19, // 33: gridx.billing.v1.WalletService.ListWithdrawals:output_type -> gridx.billing.v1.ListWithdrawalsResponse
-	26, // [26:34] is the sub-list for method output_type
-	18, // [18:26] is the sub-list for method input_type
-	18, // [18:18] is the sub-list for extension type_name
-	18, // [18:18] is the sub-list for extension extendee
-	0,  // [0:18] is the sub-list for field type_name
+	25, // 11: gridx.billing.v1.Withdrawal.created_at:type_name -> google.protobuf.Timestamp
+	25, // 12: gridx.billing.v1.Withdrawal.updated_at:type_name -> google.protobuf.Timestamp
+	14, // 13: gridx.billing.v1.RequestWithdrawalResponse.withdrawal:type_name -> gridx.billing.v1.Withdrawal
+	14, // 14: gridx.billing.v1.CancelWithdrawalResponse.withdrawal:type_name -> gridx.billing.v1.Withdrawal
+	14, // 15: gridx.billing.v1.ListWithdrawalsResponse.withdrawals:type_name -> gridx.billing.v1.Withdrawal
+	25, // 16: gridx.billing.v1.TransactionItem.created_at:type_name -> google.protobuf.Timestamp
+	3,  // 17: gridx.billing.v1.TransactionItem.status:type_name -> gridx.billing.v1.TransactionStatus
+	22, // 18: gridx.billing.v1.ListTransactionsResponse.transactions:type_name -> gridx.billing.v1.TransactionItem
+	5,  // 19: gridx.billing.v1.WalletService.GetWallet:input_type -> gridx.billing.v1.GetWalletRequest
+	21, // 20: gridx.billing.v1.WalletService.ListTransactions:input_type -> gridx.billing.v1.ListTransactionsRequest
+	8,  // 21: gridx.billing.v1.WalletService.CreateDepositIntent:input_type -> gridx.billing.v1.CreateDepositIntentRequest
+	10, // 22: gridx.billing.v1.WalletService.ConfirmDeposit:input_type -> gridx.billing.v1.ConfirmDepositRequest
+	12, // 23: gridx.billing.v1.WalletService.GetDeposit:input_type -> gridx.billing.v1.GetDepositRequest
+	15, // 24: gridx.billing.v1.WalletService.RequestWithdrawal:input_type -> gridx.billing.v1.RequestWithdrawalRequest
+	17, // 25: gridx.billing.v1.WalletService.CancelWithdrawal:input_type -> gridx.billing.v1.CancelWithdrawalRequest
+	19, // 26: gridx.billing.v1.WalletService.ListWithdrawals:input_type -> gridx.billing.v1.ListWithdrawalsRequest
+	6,  // 27: gridx.billing.v1.WalletService.GetWallet:output_type -> gridx.billing.v1.GetWalletResponse
+	23, // 28: gridx.billing.v1.WalletService.ListTransactions:output_type -> gridx.billing.v1.ListTransactionsResponse
+	9,  // 29: gridx.billing.v1.WalletService.CreateDepositIntent:output_type -> gridx.billing.v1.CreateDepositIntentResponse
+	11, // 30: gridx.billing.v1.WalletService.ConfirmDeposit:output_type -> gridx.billing.v1.ConfirmDepositResponse
+	13, // 31: gridx.billing.v1.WalletService.GetDeposit:output_type -> gridx.billing.v1.GetDepositResponse
+	16, // 32: gridx.billing.v1.WalletService.RequestWithdrawal:output_type -> gridx.billing.v1.RequestWithdrawalResponse
+	18, // 33: gridx.billing.v1.WalletService.CancelWithdrawal:output_type -> gridx.billing.v1.CancelWithdrawalResponse
+	20, // 34: gridx.billing.v1.WalletService.ListWithdrawals:output_type -> gridx.billing.v1.ListWithdrawalsResponse
+	27, // [27:35] is the sub-list for method output_type
+	19, // [19:27] is the sub-list for method input_type
+	19, // [19:19] is the sub-list for extension type_name
+	19, // [19:19] is the sub-list for extension extendee
+	0,  // [0:19] is the sub-list for field type_name
 }
 
 func init() { file_gridx_billing_v1_wallet_proto_init() }
@@ -1576,7 +1667,7 @@ func file_gridx_billing_v1_wallet_proto_init() {
 		File: protoimpl.DescBuilder{
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_gridx_billing_v1_wallet_proto_rawDesc), len(file_gridx_billing_v1_wallet_proto_rawDesc)),
-			NumEnums:      3,
+			NumEnums:      4,
 			NumMessages:   21,
 			NumExtensions: 0,
 			NumServices:   1,
