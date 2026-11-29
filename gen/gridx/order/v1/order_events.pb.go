@@ -76,6 +76,7 @@ type OrderType int32
 const (
 	OrderType_ORDER_TYPE_UNSPECIFIED OrderType = 0
 	OrderType_ORDER_TYPE_LIMIT       OrderType = 1
+	OrderType_ORDER_TYPE_MARKET      OrderType = 2
 )
 
 // Enum value maps for OrderType.
@@ -83,10 +84,12 @@ var (
 	OrderType_name = map[int32]string{
 		0: "ORDER_TYPE_UNSPECIFIED",
 		1: "ORDER_TYPE_LIMIT",
+		2: "ORDER_TYPE_MARKET",
 	}
 	OrderType_value = map[string]int32{
 		"ORDER_TYPE_UNSPECIFIED": 0,
 		"ORDER_TYPE_LIMIT":       1,
+		"ORDER_TYPE_MARKET":      2,
 	}
 )
 
@@ -126,6 +129,7 @@ const (
 	OrderStatus_ORDER_STATUS_FILLED           OrderStatus = 3
 	OrderStatus_ORDER_STATUS_CANCELLED        OrderStatus = 4
 	OrderStatus_ORDER_STATUS_EXPIRED          OrderStatus = 5
+	OrderStatus_ORDER_STATUS_REJECTED         OrderStatus = 6
 )
 
 // Enum value maps for OrderStatus.
@@ -137,6 +141,7 @@ var (
 		3: "ORDER_STATUS_FILLED",
 		4: "ORDER_STATUS_CANCELLED",
 		5: "ORDER_STATUS_EXPIRED",
+		6: "ORDER_STATUS_REJECTED",
 	}
 	OrderStatus_value = map[string]int32{
 		"ORDER_STATUS_UNSPECIFIED":      0,
@@ -145,6 +150,7 @@ var (
 		"ORDER_STATUS_FILLED":           3,
 		"ORDER_STATUS_CANCELLED":        4,
 		"ORDER_STATUS_EXPIRED":          5,
+		"ORDER_STATUS_REJECTED":         6,
 	}
 )
 
@@ -220,25 +226,23 @@ func (x *MarketId) GetDeliverySlotStart() *timestamppb.Timestamp {
 }
 
 type OrderAccepted struct {
-	state      protoimpl.MessageState `protogen:"open.v1"`
-	EventId    string                 `protobuf:"bytes,1,opt,name=event_id,json=eventId,proto3" json:"event_id,omitempty"`
-	OrderId    uint64                 `protobuf:"varint,2,opt,name=order_id,json=orderId,proto3" json:"order_id,omitempty"`
-	UserId     string                 `protobuf:"bytes,14,opt,name=user_id,json=userId,proto3" json:"user_id,omitempty"`
-	MarketId   *MarketId              `protobuf:"bytes,4,opt,name=market_id,json=marketId,proto3" json:"market_id,omitempty"`
-	GridZoneId uint32                 `protobuf:"varint,5,opt,name=grid_zone_id,json=gridZoneId,proto3" json:"grid_zone_id,omitempty"`
-	Side       Side                   `protobuf:"varint,6,opt,name=side,proto3,enum=gridx.order.v1.Side" json:"side,omitempty"`
-	OrderType  OrderType              `protobuf:"varint,7,opt,name=order_type,json=orderType,proto3,enum=gridx.order.v1.OrderType" json:"order_type,omitempty"`
-	Status     OrderStatus            `protobuf:"varint,8,opt,name=status,proto3,enum=gridx.order.v1.OrderStatus" json:"status,omitempty"`
-	// Limit price, in micro-AED per kWh (1 AED = 1,000,000 micro-AED).
+	state     protoimpl.MessageState `protogen:"open.v1"`
+	EventId   string                 `protobuf:"bytes,1,opt,name=event_id,json=eventId,proto3" json:"event_id,omitempty"`
+	MarketId  *MarketId              `protobuf:"bytes,4,opt,name=market_id,json=marketId,proto3" json:"market_id,omitempty"`
+	Side      Side                   `protobuf:"varint,6,opt,name=side,proto3,enum=gridx.order.v1.Side" json:"side,omitempty"`
+	OrderType OrderType              `protobuf:"varint,7,opt,name=order_type,json=orderType,proto3,enum=gridx.order.v1.OrderType" json:"order_type,omitempty"`
+	Status    OrderStatus            `protobuf:"varint,8,opt,name=status,proto3,enum=gridx.order.v1.OrderStatus" json:"status,omitempty"`
+	// Limit price
 	Price int64 `protobuf:"varint,9,opt,name=price,proto3" json:"price,omitempty"`
 	// Order quantity, in Wh (1 kWh = 1,000 Wh).
-	Quantity int64 `protobuf:"varint,10,opt,name=quantity,proto3" json:"quantity,omitempty"`
-	// Unfilled quantity, in Wh (1 kWh = 1,000 Wh).
-	RemainingQuantity float64                `protobuf:"fixed64,11,opt,name=remaining_quantity,json=remainingQuantity,proto3" json:"remaining_quantity,omitempty"`
-	ExpiresAt         *timestamppb.Timestamp `protobuf:"bytes,12,opt,name=expires_at,json=expiresAt,proto3" json:"expires_at,omitempty"`
-	CreatedAt         *timestamppb.Timestamp `protobuf:"bytes,13,opt,name=created_at,json=createdAt,proto3" json:"created_at,omitempty"`
-	unknownFields     protoimpl.UnknownFields
-	sizeCache         protoimpl.SizeCache
+	Quantity      int64                  `protobuf:"varint,10,opt,name=quantity,proto3" json:"quantity,omitempty"`
+	ExpiresAt     *timestamppb.Timestamp `protobuf:"bytes,12,opt,name=expires_at,json=expiresAt,proto3" json:"expires_at,omitempty"`
+	CreatedAt     *timestamppb.Timestamp `protobuf:"bytes,13,opt,name=created_at,json=createdAt,proto3" json:"created_at,omitempty"`
+	UserId        string                 `protobuf:"bytes,14,opt,name=user_id,json=userId,proto3" json:"user_id,omitempty"`
+	GridZone      string                 `protobuf:"bytes,15,opt,name=grid_zone,json=gridZone,proto3" json:"grid_zone,omitempty"`
+	OrderId       string                 `protobuf:"bytes,16,opt,name=order_id,json=orderId,proto3" json:"order_id,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
 }
 
 func (x *OrderAccepted) Reset() {
@@ -278,32 +282,11 @@ func (x *OrderAccepted) GetEventId() string {
 	return ""
 }
 
-func (x *OrderAccepted) GetOrderId() uint64 {
-	if x != nil {
-		return x.OrderId
-	}
-	return 0
-}
-
-func (x *OrderAccepted) GetUserId() string {
-	if x != nil {
-		return x.UserId
-	}
-	return ""
-}
-
 func (x *OrderAccepted) GetMarketId() *MarketId {
 	if x != nil {
 		return x.MarketId
 	}
 	return nil
-}
-
-func (x *OrderAccepted) GetGridZoneId() uint32 {
-	if x != nil {
-		return x.GridZoneId
-	}
-	return 0
 }
 
 func (x *OrderAccepted) GetSide() Side {
@@ -341,13 +324,6 @@ func (x *OrderAccepted) GetQuantity() int64 {
 	return 0
 }
 
-func (x *OrderAccepted) GetRemainingQuantity() float64 {
-	if x != nil {
-		return x.RemainingQuantity
-	}
-	return 0
-}
-
 func (x *OrderAccepted) GetExpiresAt() *timestamppb.Timestamp {
 	if x != nil {
 		return x.ExpiresAt
@@ -362,6 +338,95 @@ func (x *OrderAccepted) GetCreatedAt() *timestamppb.Timestamp {
 	return nil
 }
 
+func (x *OrderAccepted) GetUserId() string {
+	if x != nil {
+		return x.UserId
+	}
+	return ""
+}
+
+func (x *OrderAccepted) GetGridZone() string {
+	if x != nil {
+		return x.GridZone
+	}
+	return ""
+}
+
+func (x *OrderAccepted) GetOrderId() string {
+	if x != nil {
+		return x.OrderId
+	}
+	return ""
+}
+
+type OrderCancelRequested struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	EventId       string                 `protobuf:"bytes,1,opt,name=event_id,json=eventId,proto3" json:"event_id,omitempty"`
+	OrderId       string                 `protobuf:"bytes,2,opt,name=order_id,json=orderId,proto3" json:"order_id,omitempty"`
+	UserId        string                 `protobuf:"bytes,3,opt,name=user_id,json=userId,proto3" json:"user_id,omitempty"`
+	RequestedAt   *timestamppb.Timestamp `protobuf:"bytes,4,opt,name=requested_at,json=requestedAt,proto3" json:"requested_at,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *OrderCancelRequested) Reset() {
+	*x = OrderCancelRequested{}
+	mi := &file_gridx_order_v1_order_events_proto_msgTypes[2]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *OrderCancelRequested) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*OrderCancelRequested) ProtoMessage() {}
+
+func (x *OrderCancelRequested) ProtoReflect() protoreflect.Message {
+	mi := &file_gridx_order_v1_order_events_proto_msgTypes[2]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use OrderCancelRequested.ProtoReflect.Descriptor instead.
+func (*OrderCancelRequested) Descriptor() ([]byte, []int) {
+	return file_gridx_order_v1_order_events_proto_rawDescGZIP(), []int{2}
+}
+
+func (x *OrderCancelRequested) GetEventId() string {
+	if x != nil {
+		return x.EventId
+	}
+	return ""
+}
+
+func (x *OrderCancelRequested) GetOrderId() string {
+	if x != nil {
+		return x.OrderId
+	}
+	return ""
+}
+
+func (x *OrderCancelRequested) GetUserId() string {
+	if x != nil {
+		return x.UserId
+	}
+	return ""
+}
+
+func (x *OrderCancelRequested) GetRequestedAt() *timestamppb.Timestamp {
+	if x != nil {
+		return x.RequestedAt
+	}
+	return nil
+}
+
 var File_gridx_order_v1_order_events_proto protoreflect.FileDescriptor
 
 const file_gridx_order_v1_order_events_proto_rawDesc = "" +
@@ -370,38 +435,43 @@ const file_gridx_order_v1_order_events_proto_rawDesc = "" +
 	"\bMarketId\x12J\n" +
 	"\x13delivery_slot_start\x18\x01 \x01(\v2\x1a.google.protobuf.TimestampR\x11deliverySlotStart\"\xad\x04\n" +
 	"\rOrderAccepted\x12\x19\n" +
-	"\bevent_id\x18\x01 \x01(\tR\aeventId\x12\x19\n" +
-	"\border_id\x18\x02 \x01(\x04R\aorderId\x12\x17\n" +
-	"\auser_id\x18\x0e \x01(\tR\x06userId\x125\n" +
-	"\tmarket_id\x18\x04 \x01(\v2\x18.gridx.order.v1.MarketIdR\bmarketId\x12 \n" +
-	"\fgrid_zone_id\x18\x05 \x01(\rR\n" +
-	"gridZoneId\x12(\n" +
+	"\bevent_id\x18\x01 \x01(\tR\aeventId\x125\n" +
+	"\tmarket_id\x18\x04 \x01(\v2\x18.gridx.order.v1.MarketIdR\bmarketId\x12(\n" +
 	"\x04side\x18\x06 \x01(\x0e2\x14.gridx.order.v1.SideR\x04side\x128\n" +
 	"\n" +
 	"order_type\x18\a \x01(\x0e2\x19.gridx.order.v1.OrderTypeR\torderType\x123\n" +
 	"\x06status\x18\b \x01(\x0e2\x1b.gridx.order.v1.OrderStatusR\x06status\x12\x14\n" +
 	"\x05price\x18\t \x01(\x03R\x05price\x12\x1a\n" +
 	"\bquantity\x18\n" +
-	" \x01(\x03R\bquantity\x12-\n" +
-	"\x12remaining_quantity\x18\v \x01(\x01R\x11remainingQuantity\x129\n" +
+	" \x01(\x03R\bquantity\x129\n" +
 	"\n" +
 	"expires_at\x18\f \x01(\v2\x1a.google.protobuf.TimestampR\texpiresAt\x129\n" +
 	"\n" +
-	"created_at\x18\r \x01(\v2\x1a.google.protobuf.TimestampR\tcreatedAtJ\x04\b\x03\x10\x04*9\n" +
+	"created_at\x18\r \x01(\v2\x1a.google.protobuf.TimestampR\tcreatedAt\x12\x17\n" +
+	"\auser_id\x18\x0e \x01(\tR\x06userId\x12\x1b\n" +
+	"\tgrid_zone\x18\x0f \x01(\tR\bgridZone\x12\x19\n" +
+	"\border_id\x18\x10 \x01(\tR\aorderIdJ\x04\b\x02\x10\x03J\x04\b\x03\x10\x04J\x04\b\x05\x10\x06J\x04\b\v\x10\fR\fgrid_zone_idR\x12remaining_quantity\"\xa4\x01\n" +
+	"\x14OrderCancelRequested\x12\x19\n" +
+	"\bevent_id\x18\x01 \x01(\tR\aeventId\x12\x19\n" +
+	"\border_id\x18\x02 \x01(\tR\aorderId\x12\x17\n" +
+	"\auser_id\x18\x03 \x01(\tR\x06userId\x12=\n" +
+	"\frequested_at\x18\x04 \x01(\v2\x1a.google.protobuf.TimestampR\vrequestedAt*9\n" +
 	"\x04Side\x12\x14\n" +
 	"\x10SIDE_UNSPECIFIED\x10\x00\x12\f\n" +
 	"\bSIDE_BUY\x10\x01\x12\r\n" +
-	"\tSIDE_SELL\x10\x02*=\n" +
+	"\tSIDE_SELL\x10\x02*T\n" +
 	"\tOrderType\x12\x1a\n" +
 	"\x16ORDER_TYPE_UNSPECIFIED\x10\x00\x12\x14\n" +
-	"\x10ORDER_TYPE_LIMIT\x10\x01*\xb3\x01\n" +
+	"\x10ORDER_TYPE_LIMIT\x10\x01\x12\x15\n" +
+	"\x11ORDER_TYPE_MARKET\x10\x02*\xce\x01\n" +
 	"\vOrderStatus\x12\x1c\n" +
 	"\x18ORDER_STATUS_UNSPECIFIED\x10\x00\x12\x14\n" +
 	"\x10ORDER_STATUS_NEW\x10\x01\x12!\n" +
 	"\x1dORDER_STATUS_PARTIALLY_FILLED\x10\x02\x12\x17\n" +
 	"\x13ORDER_STATUS_FILLED\x10\x03\x12\x1a\n" +
 	"\x16ORDER_STATUS_CANCELLED\x10\x04\x12\x18\n" +
-	"\x14ORDER_STATUS_EXPIRED\x10\x05BJZHgithub.com/p2p-energy-trading-platform/go-sdk/gen/gridx/order/v1;orderv1b\x06proto3"
+	"\x14ORDER_STATUS_EXPIRED\x10\x05\x12\x19\n" +
+	"\x15ORDER_STATUS_REJECTED\x10\x06BJZHgithub.com/p2p-energy-trading-platform/go-sdk/gen/gridx/order/v1;orderv1b\x06proto3"
 
 var (
 	file_gridx_order_v1_order_events_proto_rawDescOnce sync.Once
@@ -416,28 +486,30 @@ func file_gridx_order_v1_order_events_proto_rawDescGZIP() []byte {
 }
 
 var file_gridx_order_v1_order_events_proto_enumTypes = make([]protoimpl.EnumInfo, 3)
-var file_gridx_order_v1_order_events_proto_msgTypes = make([]protoimpl.MessageInfo, 2)
+var file_gridx_order_v1_order_events_proto_msgTypes = make([]protoimpl.MessageInfo, 3)
 var file_gridx_order_v1_order_events_proto_goTypes = []any{
 	(Side)(0),                     // 0: gridx.order.v1.Side
 	(OrderType)(0),                // 1: gridx.order.v1.OrderType
 	(OrderStatus)(0),              // 2: gridx.order.v1.OrderStatus
 	(*MarketId)(nil),              // 3: gridx.order.v1.MarketId
 	(*OrderAccepted)(nil),         // 4: gridx.order.v1.OrderAccepted
-	(*timestamppb.Timestamp)(nil), // 5: google.protobuf.Timestamp
+	(*OrderCancelRequested)(nil),  // 5: gridx.order.v1.OrderCancelRequested
+	(*timestamppb.Timestamp)(nil), // 6: google.protobuf.Timestamp
 }
 var file_gridx_order_v1_order_events_proto_depIdxs = []int32{
-	5, // 0: gridx.order.v1.MarketId.delivery_slot_start:type_name -> google.protobuf.Timestamp
+	6, // 0: gridx.order.v1.MarketId.delivery_slot_start:type_name -> google.protobuf.Timestamp
 	3, // 1: gridx.order.v1.OrderAccepted.market_id:type_name -> gridx.order.v1.MarketId
 	0, // 2: gridx.order.v1.OrderAccepted.side:type_name -> gridx.order.v1.Side
 	1, // 3: gridx.order.v1.OrderAccepted.order_type:type_name -> gridx.order.v1.OrderType
 	2, // 4: gridx.order.v1.OrderAccepted.status:type_name -> gridx.order.v1.OrderStatus
-	5, // 5: gridx.order.v1.OrderAccepted.expires_at:type_name -> google.protobuf.Timestamp
-	5, // 6: gridx.order.v1.OrderAccepted.created_at:type_name -> google.protobuf.Timestamp
-	7, // [7:7] is the sub-list for method output_type
-	7, // [7:7] is the sub-list for method input_type
-	7, // [7:7] is the sub-list for extension type_name
-	7, // [7:7] is the sub-list for extension extendee
-	0, // [0:7] is the sub-list for field type_name
+	6, // 5: gridx.order.v1.OrderAccepted.expires_at:type_name -> google.protobuf.Timestamp
+	6, // 6: gridx.order.v1.OrderAccepted.created_at:type_name -> google.protobuf.Timestamp
+	6, // 7: gridx.order.v1.OrderCancelRequested.requested_at:type_name -> google.protobuf.Timestamp
+	8, // [8:8] is the sub-list for method output_type
+	8, // [8:8] is the sub-list for method input_type
+	8, // [8:8] is the sub-list for extension type_name
+	8, // [8:8] is the sub-list for extension extendee
+	0, // [0:8] is the sub-list for field type_name
 }
 
 func init() { file_gridx_order_v1_order_events_proto_init() }
@@ -451,7 +523,7 @@ func file_gridx_order_v1_order_events_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_gridx_order_v1_order_events_proto_rawDesc), len(file_gridx_order_v1_order_events_proto_rawDesc)),
 			NumEnums:      3,
-			NumMessages:   2,
+			NumMessages:   3,
 			NumExtensions: 0,
 			NumServices:   0,
 		},

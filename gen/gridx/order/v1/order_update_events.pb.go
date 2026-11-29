@@ -31,6 +31,7 @@ const (
 	OrderUpdateType_ORDER_UPDATE_TYPE_FILLED           OrderUpdateType = 3
 	OrderUpdateType_ORDER_UPDATE_TYPE_CANCELLED        OrderUpdateType = 4
 	OrderUpdateType_ORDER_UPDATE_TYPE_EXPIRED          OrderUpdateType = 5
+	OrderUpdateType_ORDER_UPDATE_TYPE_REJECTED         OrderUpdateType = 6
 )
 
 // Enum value maps for OrderUpdateType.
@@ -42,6 +43,7 @@ var (
 		3: "ORDER_UPDATE_TYPE_FILLED",
 		4: "ORDER_UPDATE_TYPE_CANCELLED",
 		5: "ORDER_UPDATE_TYPE_EXPIRED",
+		6: "ORDER_UPDATE_TYPE_REJECTED",
 	}
 	OrderUpdateType_value = map[string]int32{
 		"ORDER_UPDATE_TYPE_UNSPECIFIED":      0,
@@ -50,6 +52,7 @@ var (
 		"ORDER_UPDATE_TYPE_FILLED":           3,
 		"ORDER_UPDATE_TYPE_CANCELLED":        4,
 		"ORDER_UPDATE_TYPE_EXPIRED":          5,
+		"ORDER_UPDATE_TYPE_REJECTED":         6,
 	}
 )
 
@@ -80,16 +83,82 @@ func (OrderUpdateType) EnumDescriptor() ([]byte, []int) {
 	return file_gridx_order_v1_order_update_events_proto_rawDescGZIP(), []int{0}
 }
 
+type OrderUpdateReason int32
+
+const (
+	OrderUpdateReason_ORDER_UPDATE_REASON_UNSPECIFIED   OrderUpdateReason = 0
+	OrderUpdateReason_ORDER_UPDATE_REASON_USER_REQUEST  OrderUpdateReason = 1
+	OrderUpdateReason_ORDER_UPDATE_REASON_NO_LIQUIDITY  OrderUpdateReason = 2
+	OrderUpdateReason_ORDER_UPDATE_REASON_IOC_REMAINDER OrderUpdateReason = 3
+	OrderUpdateReason_ORDER_UPDATE_REASON_SLOT_ENDED    OrderUpdateReason = 4
+	OrderUpdateReason_ORDER_UPDATE_REASON_ORDER_EXPIRED OrderUpdateReason = 5
+	OrderUpdateReason_ORDER_UPDATE_REASON_INVALID_ORDER OrderUpdateReason = 6
+	OrderUpdateReason_ORDER_UPDATE_REASON_UNKNOWN_ORDER OrderUpdateReason = 7
+)
+
+// Enum value maps for OrderUpdateReason.
+var (
+	OrderUpdateReason_name = map[int32]string{
+		0: "ORDER_UPDATE_REASON_UNSPECIFIED",
+		1: "ORDER_UPDATE_REASON_USER_REQUEST",
+		2: "ORDER_UPDATE_REASON_NO_LIQUIDITY",
+		3: "ORDER_UPDATE_REASON_IOC_REMAINDER",
+		4: "ORDER_UPDATE_REASON_SLOT_ENDED",
+		5: "ORDER_UPDATE_REASON_ORDER_EXPIRED",
+		6: "ORDER_UPDATE_REASON_INVALID_ORDER",
+		7: "ORDER_UPDATE_REASON_UNKNOWN_ORDER",
+	}
+	OrderUpdateReason_value = map[string]int32{
+		"ORDER_UPDATE_REASON_UNSPECIFIED":   0,
+		"ORDER_UPDATE_REASON_USER_REQUEST":  1,
+		"ORDER_UPDATE_REASON_NO_LIQUIDITY":  2,
+		"ORDER_UPDATE_REASON_IOC_REMAINDER": 3,
+		"ORDER_UPDATE_REASON_SLOT_ENDED":    4,
+		"ORDER_UPDATE_REASON_ORDER_EXPIRED": 5,
+		"ORDER_UPDATE_REASON_INVALID_ORDER": 6,
+		"ORDER_UPDATE_REASON_UNKNOWN_ORDER": 7,
+	}
+)
+
+func (x OrderUpdateReason) Enum() *OrderUpdateReason {
+	p := new(OrderUpdateReason)
+	*p = x
+	return p
+}
+
+func (x OrderUpdateReason) String() string {
+	return protoimpl.X.EnumStringOf(x.Descriptor(), protoreflect.EnumNumber(x))
+}
+
+func (OrderUpdateReason) Descriptor() protoreflect.EnumDescriptor {
+	return file_gridx_order_v1_order_update_events_proto_enumTypes[1].Descriptor()
+}
+
+func (OrderUpdateReason) Type() protoreflect.EnumType {
+	return &file_gridx_order_v1_order_update_events_proto_enumTypes[1]
+}
+
+func (x OrderUpdateReason) Number() protoreflect.EnumNumber {
+	return protoreflect.EnumNumber(x)
+}
+
+// Deprecated: Use OrderUpdateReason.Descriptor instead.
+func (OrderUpdateReason) EnumDescriptor() ([]byte, []int) {
+	return file_gridx_order_v1_order_update_events_proto_rawDescGZIP(), []int{1}
+}
+
 type OrderUpdated struct {
 	state             protoimpl.MessageState `protogen:"open.v1"`
 	EventId           string                 `protobuf:"bytes,1,opt,name=event_id,json=eventId,proto3" json:"event_id,omitempty"`
 	EventType         OrderUpdateType        `protobuf:"varint,2,opt,name=event_type,json=eventType,proto3,enum=gridx.order.v1.OrderUpdateType" json:"event_type,omitempty"`
-	OrderId           uint64                 `protobuf:"varint,3,opt,name=order_id,json=orderId,proto3" json:"order_id,omitempty"`
 	Status            OrderStatus            `protobuf:"varint,4,opt,name=status,proto3,enum=gridx.order.v1.OrderStatus" json:"status,omitempty"`
 	RemainingQuantity int64                  `protobuf:"varint,5,opt,name=remaining_quantity,json=remainingQuantity,proto3" json:"remaining_quantity,omitempty"`
 	UpdatedAt         *timestamppb.Timestamp `protobuf:"bytes,6,opt,name=updated_at,json=updatedAt,proto3" json:"updated_at,omitempty"`
 	UserId            string                 `protobuf:"bytes,7,opt,name=user_id,json=userId,proto3" json:"user_id,omitempty"`
 	OriginalQuantity  int64                  `protobuf:"varint,8,opt,name=original_quantity,json=originalQuantity,proto3" json:"original_quantity,omitempty"`
+	OrderSeq          uint64                 `protobuf:"varint,9,opt,name=order_seq,json=orderSeq,proto3" json:"order_seq,omitempty"`
+	Reason            OrderUpdateReason      `protobuf:"varint,10,opt,name=reason,proto3,enum=gridx.order.v1.OrderUpdateReason" json:"reason,omitempty"`
+	OrderId           string                 `protobuf:"bytes,11,opt,name=order_id,json=orderId,proto3" json:"order_id,omitempty"`
 	unknownFields     protoimpl.UnknownFields
 	sizeCache         protoimpl.SizeCache
 }
@@ -138,13 +207,6 @@ func (x *OrderUpdated) GetEventType() OrderUpdateType {
 	return OrderUpdateType_ORDER_UPDATE_TYPE_UNSPECIFIED
 }
 
-func (x *OrderUpdated) GetOrderId() uint64 {
-	if x != nil {
-		return x.OrderId
-	}
-	return 0
-}
-
 func (x *OrderUpdated) GetStatus() OrderStatus {
 	if x != nil {
 		return x.Status
@@ -180,29 +242,63 @@ func (x *OrderUpdated) GetOriginalQuantity() int64 {
 	return 0
 }
 
+func (x *OrderUpdated) GetOrderSeq() uint64 {
+	if x != nil {
+		return x.OrderSeq
+	}
+	return 0
+}
+
+func (x *OrderUpdated) GetReason() OrderUpdateReason {
+	if x != nil {
+		return x.Reason
+	}
+	return OrderUpdateReason_ORDER_UPDATE_REASON_UNSPECIFIED
+}
+
+func (x *OrderUpdated) GetOrderId() string {
+	if x != nil {
+		return x.OrderId
+	}
+	return ""
+}
+
 var File_gridx_order_v1_order_update_events_proto protoreflect.FileDescriptor
 
 const file_gridx_order_v1_order_update_events_proto_rawDesc = "" +
 	"\n" +
-	"(gridx/order/v1/order_update_events.proto\x12\x0egridx.order.v1\x1a\x1fgoogle/protobuf/timestamp.proto\x1a!gridx/order/v1/order_events.proto\"\xe9\x02\n" +
+	"(gridx/order/v1/order_update_events.proto\x12\x0egridx.order.v1\x1a\x1fgoogle/protobuf/timestamp.proto\x1a!gridx/order/v1/order_events.proto\"\xc7\x03\n" +
 	"\fOrderUpdated\x12\x19\n" +
 	"\bevent_id\x18\x01 \x01(\tR\aeventId\x12>\n" +
 	"\n" +
-	"event_type\x18\x02 \x01(\x0e2\x1f.gridx.order.v1.OrderUpdateTypeR\teventType\x12\x19\n" +
-	"\border_id\x18\x03 \x01(\x04R\aorderId\x123\n" +
+	"event_type\x18\x02 \x01(\x0e2\x1f.gridx.order.v1.OrderUpdateTypeR\teventType\x123\n" +
 	"\x06status\x18\x04 \x01(\x0e2\x1b.gridx.order.v1.OrderStatusR\x06status\x12-\n" +
 	"\x12remaining_quantity\x18\x05 \x01(\x03R\x11remainingQuantity\x129\n" +
 	"\n" +
 	"updated_at\x18\x06 \x01(\v2\x1a.google.protobuf.TimestampR\tupdatedAt\x12\x17\n" +
 	"\auser_id\x18\a \x01(\tR\x06userId\x12+\n" +
-	"\x11original_quantity\x18\b \x01(\x03R\x10originalQuantity*\xd9\x01\n" +
+	"\x11original_quantity\x18\b \x01(\x03R\x10originalQuantity\x12\x1b\n" +
+	"\torder_seq\x18\t \x01(\x04R\borderSeq\x129\n" +
+	"\x06reason\x18\n" +
+	" \x01(\x0e2!.gridx.order.v1.OrderUpdateReasonR\x06reason\x12\x19\n" +
+	"\border_id\x18\v \x01(\tR\aorderIdJ\x04\b\x03\x10\x04*\xf9\x01\n" +
 	"\x0fOrderUpdateType\x12!\n" +
 	"\x1dORDER_UPDATE_TYPE_UNSPECIFIED\x10\x00\x12\x1d\n" +
 	"\x19ORDER_UPDATE_TYPE_UPDATED\x10\x01\x12&\n" +
 	"\"ORDER_UPDATE_TYPE_PARTIALLY_FILLED\x10\x02\x12\x1c\n" +
 	"\x18ORDER_UPDATE_TYPE_FILLED\x10\x03\x12\x1f\n" +
 	"\x1bORDER_UPDATE_TYPE_CANCELLED\x10\x04\x12\x1d\n" +
-	"\x19ORDER_UPDATE_TYPE_EXPIRED\x10\x05BJZHgithub.com/p2p-energy-trading-platform/go-sdk/gen/gridx/order/v1;orderv1b\x06proto3"
+	"\x19ORDER_UPDATE_TYPE_EXPIRED\x10\x05\x12\x1e\n" +
+	"\x1aORDER_UPDATE_TYPE_REJECTED\x10\x06*\xc4\x02\n" +
+	"\x11OrderUpdateReason\x12#\n" +
+	"\x1fORDER_UPDATE_REASON_UNSPECIFIED\x10\x00\x12$\n" +
+	" ORDER_UPDATE_REASON_USER_REQUEST\x10\x01\x12$\n" +
+	" ORDER_UPDATE_REASON_NO_LIQUIDITY\x10\x02\x12%\n" +
+	"!ORDER_UPDATE_REASON_IOC_REMAINDER\x10\x03\x12\"\n" +
+	"\x1eORDER_UPDATE_REASON_SLOT_ENDED\x10\x04\x12%\n" +
+	"!ORDER_UPDATE_REASON_ORDER_EXPIRED\x10\x05\x12%\n" +
+	"!ORDER_UPDATE_REASON_INVALID_ORDER\x10\x06\x12%\n" +
+	"!ORDER_UPDATE_REASON_UNKNOWN_ORDER\x10\aBJZHgithub.com/p2p-energy-trading-platform/go-sdk/gen/gridx/order/v1;orderv1b\x06proto3"
 
 var (
 	file_gridx_order_v1_order_update_events_proto_rawDescOnce sync.Once
@@ -216,23 +312,25 @@ func file_gridx_order_v1_order_update_events_proto_rawDescGZIP() []byte {
 	return file_gridx_order_v1_order_update_events_proto_rawDescData
 }
 
-var file_gridx_order_v1_order_update_events_proto_enumTypes = make([]protoimpl.EnumInfo, 1)
+var file_gridx_order_v1_order_update_events_proto_enumTypes = make([]protoimpl.EnumInfo, 2)
 var file_gridx_order_v1_order_update_events_proto_msgTypes = make([]protoimpl.MessageInfo, 1)
 var file_gridx_order_v1_order_update_events_proto_goTypes = []any{
 	(OrderUpdateType)(0),          // 0: gridx.order.v1.OrderUpdateType
-	(*OrderUpdated)(nil),          // 1: gridx.order.v1.OrderUpdated
-	(OrderStatus)(0),              // 2: gridx.order.v1.OrderStatus
-	(*timestamppb.Timestamp)(nil), // 3: google.protobuf.Timestamp
+	(OrderUpdateReason)(0),        // 1: gridx.order.v1.OrderUpdateReason
+	(*OrderUpdated)(nil),          // 2: gridx.order.v1.OrderUpdated
+	(OrderStatus)(0),              // 3: gridx.order.v1.OrderStatus
+	(*timestamppb.Timestamp)(nil), // 4: google.protobuf.Timestamp
 }
 var file_gridx_order_v1_order_update_events_proto_depIdxs = []int32{
 	0, // 0: gridx.order.v1.OrderUpdated.event_type:type_name -> gridx.order.v1.OrderUpdateType
-	2, // 1: gridx.order.v1.OrderUpdated.status:type_name -> gridx.order.v1.OrderStatus
-	3, // 2: gridx.order.v1.OrderUpdated.updated_at:type_name -> google.protobuf.Timestamp
-	3, // [3:3] is the sub-list for method output_type
-	3, // [3:3] is the sub-list for method input_type
-	3, // [3:3] is the sub-list for extension type_name
-	3, // [3:3] is the sub-list for extension extendee
-	0, // [0:3] is the sub-list for field type_name
+	3, // 1: gridx.order.v1.OrderUpdated.status:type_name -> gridx.order.v1.OrderStatus
+	4, // 2: gridx.order.v1.OrderUpdated.updated_at:type_name -> google.protobuf.Timestamp
+	1, // 3: gridx.order.v1.OrderUpdated.reason:type_name -> gridx.order.v1.OrderUpdateReason
+	4, // [4:4] is the sub-list for method output_type
+	4, // [4:4] is the sub-list for method input_type
+	4, // [4:4] is the sub-list for extension type_name
+	4, // [4:4] is the sub-list for extension extendee
+	0, // [0:4] is the sub-list for field type_name
 }
 
 func init() { file_gridx_order_v1_order_update_events_proto_init() }
@@ -246,7 +344,7 @@ func file_gridx_order_v1_order_update_events_proto_init() {
 		File: protoimpl.DescBuilder{
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_gridx_order_v1_order_update_events_proto_rawDesc), len(file_gridx_order_v1_order_update_events_proto_rawDesc)),
-			NumEnums:      1,
+			NumEnums:      2,
 			NumMessages:   1,
 			NumExtensions: 0,
 			NumServices:   0,

@@ -23,15 +23,15 @@ const (
 )
 
 type GridTransferRule struct {
-	state            protoimpl.MessageState `protogen:"open.v1"`
-	Allowed          bool                   `protobuf:"varint,3,opt,name=allowed,proto3" json:"allowed,omitempty"`
-	GridFeePerKwh    int64                  `protobuf:"varint,4,opt,name=grid_fee_per_kwh,json=gridFeePerKwh,proto3" json:"grid_fee_per_kwh,omitempty"`
-	Version          uint32                 `protobuf:"varint,5,opt,name=version,proto3" json:"version,omitempty"`
-	UpdatedAt        *timestamppb.Timestamp `protobuf:"bytes,6,opt,name=updated_at,json=updatedAt,proto3" json:"updated_at,omitempty"`
-	SellerGridZoneId uint32                 `protobuf:"varint,7,opt,name=seller_grid_zone_id,json=sellerGridZoneId,proto3" json:"seller_grid_zone_id,omitempty"`
-	BuyerGridZoneId  uint32                 `protobuf:"varint,8,opt,name=buyer_grid_zone_id,json=buyerGridZoneId,proto3" json:"buyer_grid_zone_id,omitempty"`
-	unknownFields    protoimpl.UnknownFields
-	sizeCache        protoimpl.SizeCache
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Allowed       bool                   `protobuf:"varint,3,opt,name=allowed,proto3" json:"allowed,omitempty"`
+	GridFeePerKwh int64                  `protobuf:"varint,4,opt,name=grid_fee_per_kwh,json=gridFeePerKwh,proto3" json:"grid_fee_per_kwh,omitempty"`
+	Version       uint32                 `protobuf:"varint,5,opt,name=version,proto3" json:"version,omitempty"`
+	UpdatedAt     *timestamppb.Timestamp `protobuf:"bytes,6,opt,name=updated_at,json=updatedAt,proto3" json:"updated_at,omitempty"`
+	SellerGridId  string                 `protobuf:"bytes,9,opt,name=seller_grid_id,json=sellerGridId,proto3" json:"seller_grid_id,omitempty"`
+	BuyerGridId   string                 `protobuf:"bytes,10,opt,name=buyer_grid_id,json=buyerGridId,proto3" json:"buyer_grid_id,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
 }
 
 func (x *GridTransferRule) Reset() {
@@ -92,33 +92,34 @@ func (x *GridTransferRule) GetUpdatedAt() *timestamppb.Timestamp {
 	return nil
 }
 
-func (x *GridTransferRule) GetSellerGridZoneId() uint32 {
+func (x *GridTransferRule) GetSellerGridId() string {
 	if x != nil {
-		return x.SellerGridZoneId
+		return x.SellerGridId
 	}
-	return 0
+	return ""
 }
 
-func (x *GridTransferRule) GetBuyerGridZoneId() uint32 {
+func (x *GridTransferRule) GetBuyerGridId() string {
 	if x != nil {
-		return x.BuyerGridZoneId
+		return x.BuyerGridId
 	}
-	return 0
+	return ""
 }
 
 var File_gridx_grid_v1_grid_transfer_rule_proto protoreflect.FileDescriptor
 
 const file_gridx_grid_v1_grid_transfer_rule_proto_rawDesc = "" +
 	"\n" +
-	"&gridx/grid/v1/grid_transfer_rule.proto\x12\rgridx.grid.v1\x1a\x1fgoogle/protobuf/timestamp.proto\"\xb5\x02\n" +
+	"&gridx/grid/v1/grid_transfer_rule.proto\x12\rgridx.grid.v1\x1a\x1fgoogle/protobuf/timestamp.proto\"\xaf\x02\n" +
 	"\x10GridTransferRule\x12\x18\n" +
 	"\aallowed\x18\x03 \x01(\bR\aallowed\x12'\n" +
 	"\x10grid_fee_per_kwh\x18\x04 \x01(\x03R\rgridFeePerKwh\x12\x18\n" +
 	"\aversion\x18\x05 \x01(\rR\aversion\x129\n" +
 	"\n" +
-	"updated_at\x18\x06 \x01(\v2\x1a.google.protobuf.TimestampR\tupdatedAt\x12-\n" +
-	"\x13seller_grid_zone_id\x18\a \x01(\rR\x10sellerGridZoneId\x12+\n" +
-	"\x12buyer_grid_zone_id\x18\b \x01(\rR\x0fbuyerGridZoneIdJ\x04\b\x01\x10\x02J\x04\b\x02\x10\x03R\x10seller_grid_zoneR\x0fbuyer_grid_zoneBHZFgithub.com/p2p-energy-trading-platform/go-sdk/gen/gridx/grid/v1;gridv1b\x06proto3"
+	"updated_at\x18\x06 \x01(\v2\x1a.google.protobuf.TimestampR\tupdatedAt\x12$\n" +
+	"\x0eseller_grid_id\x18\t \x01(\tR\fsellerGridId\x12\"\n" +
+	"\rbuyer_grid_id\x18\n" +
+	" \x01(\tR\vbuyerGridIdJ\x04\b\x01\x10\x02J\x04\b\x02\x10\x03J\x04\b\a\x10\bJ\x04\b\b\x10\tR\x10seller_grid_zoneR\x0fbuyer_grid_zoneBHZFgithub.com/p2p-energy-trading-platform/go-sdk/gen/gridx/grid/v1;gridv1b\x06proto3"
 
 var (
 	file_gridx_grid_v1_grid_transfer_rule_proto_rawDescOnce sync.Once
