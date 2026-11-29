@@ -158,6 +158,50 @@ func (x *TestAsset) GetFixBump() string {
 	return ""
 }
 
+type TestAssetExtra struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Name          string                 `protobuf:"bytes,1,opt,name=name,proto3" json:"name,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *TestAssetExtra) Reset() {
+	*x = TestAssetExtra{}
+	mi := &file_gridx_test_v1_test_asset_proto_msgTypes[2]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *TestAssetExtra) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*TestAssetExtra) ProtoMessage() {}
+
+func (x *TestAssetExtra) ProtoReflect() protoreflect.Message {
+	mi := &file_gridx_test_v1_test_asset_proto_msgTypes[2]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use TestAssetExtra.ProtoReflect.Descriptor instead.
+func (*TestAssetExtra) Descriptor() ([]byte, []int) {
+	return file_gridx_test_v1_test_asset_proto_rawDescGZIP(), []int{2}
+}
+
+func (x *TestAssetExtra) GetName() string {
+	if x != nil {
+		return x.Name
+	}
+	return ""
+}
+
 var File_gridx_test_v1_test_asset_proto protoreflect.FileDescriptor
 
 const file_gridx_test_v1_test_asset_proto_rawDesc = "" +
@@ -173,7 +217,9 @@ const file_gridx_test_v1_test_asset_proto_rawDesc = "" +
 	"\x04type\x18\x03 \x01(\tR\x04type\x12\x1d\n" +
 	"\n" +
 	"test_price\x18\x04 \x01(\x05R\ttestPrice\x12\x19\n" +
-	"\bfix_bump\x18\x05 \x01(\tR\afixBumpBHZFgithub.com/p2p-energy-trading-platform/go-sdk/gen/gridx/test/v1;testv1b\x06proto3"
+	"\bfix_bump\x18\x05 \x01(\tR\afixBump\"$\n" +
+	"\x0eTestAssetExtra\x12\x12\n" +
+	"\x04name\x18\x01 \x01(\tR\x04nameBHZFgithub.com/p2p-energy-trading-platform/go-sdk/gen/gridx/test/v1;testv1b\x06proto3"
 
 var (
 	file_gridx_test_v1_test_asset_proto_rawDescOnce sync.Once
@@ -187,10 +233,11 @@ func file_gridx_test_v1_test_asset_proto_rawDescGZIP() []byte {
 	return file_gridx_test_v1_test_asset_proto_rawDescData
 }
 
-var file_gridx_test_v1_test_asset_proto_msgTypes = make([]protoimpl.MessageInfo, 2)
+var file_gridx_test_v1_test_asset_proto_msgTypes = make([]protoimpl.MessageInfo, 3)
 var file_gridx_test_v1_test_asset_proto_goTypes = []any{
-	(*TestMoney)(nil), // 0: gridx.test.v1.TestMoney
-	(*TestAsset)(nil), // 1: gridx.test.v1.TestAsset
+	(*TestMoney)(nil),      // 0: gridx.test.v1.TestMoney
+	(*TestAsset)(nil),      // 1: gridx.test.v1.TestAsset
+	(*TestAssetExtra)(nil), // 2: gridx.test.v1.TestAssetExtra
 }
 var file_gridx_test_v1_test_asset_proto_depIdxs = []int32{
 	0, // [0:0] is the sub-list for method output_type
@@ -211,7 +258,7 @@ func file_gridx_test_v1_test_asset_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_gridx_test_v1_test_asset_proto_rawDesc), len(file_gridx_test_v1_test_asset_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   2,
+			NumMessages:   3,
 			NumExtensions: 0,
 			NumServices:   0,
 		},
