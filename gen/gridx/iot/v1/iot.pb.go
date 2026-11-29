@@ -2464,7 +2464,7 @@ const file_gridx_iot_v1_iot_proto_rawDesc = "" +
 	"\x15GetRegistrationStatus\x12*.gridx.iot.v1.GetRegistrationStatusRequest\x1a+.gridx.iot.v1.GetRegistrationStatusResponse\x12|\n" +
 	"\x19ValidateDeviceAssociation\x12..gridx.iot.v1.ValidateDeviceAssociationRequest\x1a/.gridx.iot.v1.ValidateDeviceAssociationResponse\x12m\n" +
 	"\x14ReverifyRegistration\x12).gridx.iot.v1.ReverifyRegistrationRequest\x1a*.gridx.iot.v1.ReverifyRegistrationResponse\x12p\n" +
-	"\x15GetRegistrationByUser\x12*.gridx.iot.v1.GetRegistrationByUserRequest\x1a+.gridx.iot.v1.GetRegistrationByUserResponseBFZDgithub.com/p2p-energy-trading-platform/go-sdk/gen/gridx/iot/v1;iotv1b\x06proto3"
+	"\x15GetRegistrationByUser\x12*.gridx.iot.v1.GetRegistrationByUserRequest\x1a+.gridx.iot.v1.GetRegistrationByUserResponseBIZGgithub.com/p2p-energy-trading-platform/go-sdk/v2/gen/gridx/iot/v1;iotv1b\x06proto3"
 
 var (
 	file_gridx_iot_v1_iot_proto_rawDescOnce sync.Once

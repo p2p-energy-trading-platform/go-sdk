@@ -246,7 +246,7 @@ const file_gridx_billing_v1_admin_billing_proto_rawDesc = "" +
 	"\n" +
 	"fee_config\x18\x01 \x01(\v2\x1b.gridx.billing.v1.FeeConfigR\tfeeConfig2t\n" +
 	"\x13AdminBillingService\x12]\n" +
-	"\fSetFeeConfig\x12%.gridx.billing.v1.SetFeeConfigRequest\x1a&.gridx.billing.v1.SetFeeConfigResponseBNZLgithub.com/p2p-energy-trading-platform/go-sdk/gen/gridx/billing/v1;billingv1b\x06proto3"
+	"\fSetFeeConfig\x12%.gridx.billing.v1.SetFeeConfigRequest\x1a&.gridx.billing.v1.SetFeeConfigResponseBQZOgithub.com/p2p-energy-trading-platform/go-sdk/v2/gen/gridx/billing/v1;billingv1b\x06proto3"
 
 var (
 	file_gridx_billing_v1_admin_billing_proto_rawDescOnce sync.Once

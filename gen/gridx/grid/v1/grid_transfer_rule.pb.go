@@ -119,7 +119,7 @@ const file_gridx_grid_v1_grid_transfer_rule_proto_rawDesc = "" +
 	"updated_at\x18\x06 \x01(\v2\x1a.google.protobuf.TimestampR\tupdatedAt\x12$\n" +
 	"\x0eseller_grid_id\x18\t \x01(\tR\fsellerGridId\x12\"\n" +
 	"\rbuyer_grid_id\x18\n" +
-	" \x01(\tR\vbuyerGridIdJ\x04\b\x01\x10\x02J\x04\b\x02\x10\x03J\x04\b\a\x10\bJ\x04\b\b\x10\tR\x10seller_grid_zoneR\x0fbuyer_grid_zoneBHZFgithub.com/p2p-energy-trading-platform/go-sdk/gen/gridx/grid/v1;gridv1b\x06proto3"
+	" \x01(\tR\vbuyerGridIdJ\x04\b\x01\x10\x02J\x04\b\x02\x10\x03J\x04\b\a\x10\bJ\x04\b\b\x10\tR\x10seller_grid_zoneR\x0fbuyer_grid_zoneBKZIgithub.com/p2p-energy-trading-platform/go-sdk/v2/gen/gridx/grid/v1;gridv1b\x06proto3"
 
 var (
 	file_gridx_grid_v1_grid_transfer_rule_proto_rawDescOnce sync.Once

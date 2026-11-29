@@ -628,7 +628,7 @@ const file_gridx_billing_v1_order_billing_proto_rawDesc = "" +
 	"\x13OrderBillingService\x12c\n" +
 	"\x0eReserveCredits\x12'.gridx.billing.v1.ReserveCreditsRequest\x1a(.gridx.billing.v1.ReserveCreditsResponse\x12o\n" +
 	"\x12ReleaseReservation\x12+.gridx.billing.v1.ReleaseReservationRequest\x1a,.gridx.billing.v1.ReleaseReservationResponse\x12Z\n" +
-	"\vSettleTrade\x12$.gridx.billing.v1.SettleTradeRequest\x1a%.gridx.billing.v1.SettleTradeResponseBNZLgithub.com/p2p-energy-trading-platform/go-sdk/gen/gridx/billing/v1;billingv1b\x06proto3"
+	"\vSettleTrade\x12$.gridx.billing.v1.SettleTradeRequest\x1a%.gridx.billing.v1.SettleTradeResponseBQZOgithub.com/p2p-energy-trading-platform/go-sdk/v2/gen/gridx/billing/v1;billingv1b\x06proto3"
 
 var (
 	file_gridx_billing_v1_order_billing_proto_rawDescOnce sync.Once

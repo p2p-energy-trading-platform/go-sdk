@@ -219,7 +219,7 @@ const file_gridx_test_v1_test_asset_proto_rawDesc = "" +
 	"test_price\x18\x04 \x01(\x05R\ttestPrice\x12\x19\n" +
 	"\bfix_bump\x18\x05 \x01(\tR\afixBump\"$\n" +
 	"\x0eTestAssetExtra\x12\x12\n" +
-	"\x04name\x18\x01 \x01(\tR\x04nameBHZFgithub.com/p2p-energy-trading-platform/go-sdk/gen/gridx/test/v1;testv1b\x06proto3"
+	"\x04name\x18\x01 \x01(\tR\x04nameBKZIgithub.com/p2p-energy-trading-platform/go-sdk/v2/gen/gridx/test/v1;testv1b\x06proto3"
 
 var (
 	file_gridx_test_v1_test_asset_proto_rawDescOnce sync.Once

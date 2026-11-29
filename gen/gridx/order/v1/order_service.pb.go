@@ -741,7 +741,7 @@ const file_gridx_order_v1_order_service_proto_rawDesc = "" +
 	"\bGetOrder\x12\x1f.gridx.order.v1.GetOrderRequest\x1a .gridx.order.v1.GetOrderResponse\x12S\n" +
 	"\n" +
 	"ListOrders\x12!.gridx.order.v1.ListOrdersRequest\x1a\".gridx.order.v1.ListOrdersResponse\x12V\n" +
-	"\vCancelOrder\x12\".gridx.order.v1.CancelOrderRequest\x1a#.gridx.order.v1.CancelOrderResponseBJZHgithub.com/p2p-energy-trading-platform/go-sdk/gen/gridx/order/v1;orderv1b\x06proto3"
+	"\vCancelOrder\x12\".gridx.order.v1.CancelOrderRequest\x1a#.gridx.order.v1.CancelOrderResponseBMZKgithub.com/p2p-energy-trading-platform/go-sdk/v2/gen/gridx/order/v1;orderv1b\x06proto3"
 
 var (
 	file_gridx_order_v1_order_service_proto_rawDescOnce sync.Once

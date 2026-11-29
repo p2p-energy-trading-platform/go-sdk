@@ -186,7 +186,7 @@ const file_gridx_trade_v1_trade_events_proto_rawDesc = "" +
 	"\x0eseller_grid_id\x18\x11 \x01(\tR\fsellerGridId\x12 \n" +
 	"\fbuy_order_id\x18\x12 \x01(\tR\n" +
 	"buyOrderId\x12\"\n" +
-	"\rsell_order_id\x18\x13 \x01(\tR\vsellOrderIdJ\x04\b\x03\x10\x04J\x04\b\x04\x10\x05J\x04\b\x05\x10\x06J\x04\b\x06\x10\aJ\x04\b\a\x10\bJ\x04\b\b\x10\tR\bbuyer_idR\tseller_idBJZHgithub.com/p2p-energy-trading-platform/go-sdk/gen/gridx/trade/v1;tradev1b\x06proto3"
+	"\rsell_order_id\x18\x13 \x01(\tR\vsellOrderIdJ\x04\b\x03\x10\x04J\x04\b\x04\x10\x05J\x04\b\x05\x10\x06J\x04\b\x06\x10\aJ\x04\b\a\x10\bJ\x04\b\b\x10\tR\bbuyer_idR\tseller_idBMZKgithub.com/p2p-energy-trading-platform/go-sdk/v2/gen/gridx/trade/v1;tradev1b\x06proto3"
 
 var (
 	file_gridx_trade_v1_trade_events_proto_rawDescOnce sync.Once

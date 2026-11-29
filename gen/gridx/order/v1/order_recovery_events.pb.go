@@ -518,7 +518,7 @@ const file_gridx_order_v1_order_recovery_events_proto_rawDesc = "" +
 	"'RECOVERY_UNAVAILABLE_REASON_UPDATES_LAG\x10\x01\x123\n" +
 	"/RECOVERY_UNAVAILABLE_REASON_UNRECONCILED_ORDERS\x10\x02\x124\n" +
 	"0RECOVERY_UNAVAILABLE_REASON_DATABASE_UNAVAILABLE\x10\x03\x12(\n" +
-	"$RECOVERY_UNAVAILABLE_REASON_INTERNAL\x10\x04BJZHgithub.com/p2p-energy-trading-platform/go-sdk/gen/gridx/order/v1;orderv1b\x06proto3"
+	"$RECOVERY_UNAVAILABLE_REASON_INTERNAL\x10\x04BMZKgithub.com/p2p-energy-trading-platform/go-sdk/v2/gen/gridx/order/v1;orderv1b\x06proto3"
 
 var (
 	file_gridx_order_v1_order_recovery_events_proto_rawDescOnce sync.Once

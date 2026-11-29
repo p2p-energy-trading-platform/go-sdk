@@ -298,7 +298,7 @@ const file_gridx_order_v1_order_update_events_proto_rawDesc = "" +
 	"\x1eORDER_UPDATE_REASON_SLOT_ENDED\x10\x04\x12%\n" +
 	"!ORDER_UPDATE_REASON_ORDER_EXPIRED\x10\x05\x12%\n" +
 	"!ORDER_UPDATE_REASON_INVALID_ORDER\x10\x06\x12%\n" +
-	"!ORDER_UPDATE_REASON_UNKNOWN_ORDER\x10\aBJZHgithub.com/p2p-energy-trading-platform/go-sdk/gen/gridx/order/v1;orderv1b\x06proto3"
+	"!ORDER_UPDATE_REASON_UNKNOWN_ORDER\x10\aBMZKgithub.com/p2p-energy-trading-platform/go-sdk/v2/gen/gridx/order/v1;orderv1b\x06proto3"
 
 var (
 	file_gridx_order_v1_order_update_events_proto_rawDescOnce sync.Once

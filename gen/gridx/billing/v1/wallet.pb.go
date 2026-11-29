@@ -1481,7 +1481,7 @@ const file_gridx_billing_v1_wallet_proto_rawDesc = "" +
 	"GetDeposit\x12#.gridx.billing.v1.GetDepositRequest\x1a$.gridx.billing.v1.GetDepositResponse\x12l\n" +
 	"\x11RequestWithdrawal\x12*.gridx.billing.v1.RequestWithdrawalRequest\x1a+.gridx.billing.v1.RequestWithdrawalResponse\x12i\n" +
 	"\x10CancelWithdrawal\x12).gridx.billing.v1.CancelWithdrawalRequest\x1a*.gridx.billing.v1.CancelWithdrawalResponse\x12f\n" +
-	"\x0fListWithdrawals\x12(.gridx.billing.v1.ListWithdrawalsRequest\x1a).gridx.billing.v1.ListWithdrawalsResponseBNZLgithub.com/p2p-energy-trading-platform/go-sdk/gen/gridx/billing/v1;billingv1b\x06proto3"
+	"\x0fListWithdrawals\x12(.gridx.billing.v1.ListWithdrawalsRequest\x1a).gridx.billing.v1.ListWithdrawalsResponseBQZOgithub.com/p2p-energy-trading-platform/go-sdk/v2/gen/gridx/billing/v1;billingv1b\x06proto3"
 
 var (
 	file_gridx_billing_v1_wallet_proto_rawDescOnce sync.Once

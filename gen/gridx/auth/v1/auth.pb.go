@@ -2568,7 +2568,7 @@ const file_gridx_auth_v1_auth_proto_rawDesc = "" +
 	"\tSubmitKyc\x12\x1f.gridx.auth.v1.SubmitKycRequest\x1a .gridx.auth.v1.SubmitKycResponse\x12c\n" +
 	"\x10ExtractKycNicOcr\x12&.gridx.auth.v1.ExtractKycNicOcrRequest\x1a'.gridx.auth.v1.ExtractKycNicOcrResponse\x12W\n" +
 	"\fRefreshToken\x12\".gridx.auth.v1.RefreshTokenRequest\x1a#.gridx.auth.v1.RefreshTokenResponse\x12`\n" +
-	"\x0fLoginWithGoogle\x12%.gridx.auth.v1.LoginWithGoogleRequest\x1a&.gridx.auth.v1.LoginWithGoogleResponseBHZFgithub.com/p2p-energy-trading-platform/go-sdk/gen/gridx/auth/v1;authv1b\x06proto3"
+	"\x0fLoginWithGoogle\x12%.gridx.auth.v1.LoginWithGoogleRequest\x1a&.gridx.auth.v1.LoginWithGoogleResponseBKZIgithub.com/p2p-energy-trading-platform/go-sdk/v2/gen/gridx/auth/v1;authv1b\x06proto3"
 
 var (
 	file_gridx_auth_v1_auth_proto_rawDescOnce sync.Once
