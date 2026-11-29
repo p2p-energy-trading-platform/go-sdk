@@ -1,4 +1,4 @@
-module github.com/p2p-energy-trading-platform/go-sdk
+module github.com/p2p-energy-trading-platform/go-sdk/v2
 
 go 1.26.0
 
