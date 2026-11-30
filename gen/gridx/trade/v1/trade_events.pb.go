@@ -25,7 +25,6 @@ const (
 type TradeExecuted struct {
 	state        protoimpl.MessageState `protogen:"open.v1"`
 	EventId      string                 `protobuf:"bytes,1,opt,name=event_id,json=eventId,proto3" json:"event_id,omitempty"`
-	TradeId      uint64                 `protobuf:"varint,2,opt,name=trade_id,json=tradeId,proto3" json:"trade_id,omitempty"`
 	BuyerUserId  string                 `protobuf:"bytes,14,opt,name=buyer_user_id,json=buyerUserId,proto3" json:"buyer_user_id,omitempty"`
 	SellerUserId string                 `protobuf:"bytes,15,opt,name=seller_user_id,json=sellerUserId,proto3" json:"seller_user_id,omitempty"`
 	// Energy price paid to the seller
@@ -40,6 +39,7 @@ type TradeExecuted struct {
 	SellerGridId    string                 `protobuf:"bytes,17,opt,name=seller_grid_id,json=sellerGridId,proto3" json:"seller_grid_id,omitempty"`
 	BuyOrderId      string                 `protobuf:"bytes,18,opt,name=buy_order_id,json=buyOrderId,proto3" json:"buy_order_id,omitempty"`    // UUID
 	SellOrderId     string                 `protobuf:"bytes,19,opt,name=sell_order_id,json=sellOrderId,proto3" json:"sell_order_id,omitempty"` // UUID
+	TradeId         string                 `protobuf:"bytes,20,opt,name=trade_id,json=tradeId,proto3" json:"trade_id,omitempty"`               // UUID
 	unknownFields   protoimpl.UnknownFields
 	sizeCache       protoimpl.SizeCache
 }
@@ -79,13 +79,6 @@ func (x *TradeExecuted) GetEventId() string {
 		return x.EventId
 	}
 	return ""
-}
-
-func (x *TradeExecuted) GetTradeId() uint64 {
-	if x != nil {
-		return x.TradeId
-	}
-	return 0
 }
 
 func (x *TradeExecuted) GetBuyerUserId() string {
@@ -165,14 +158,20 @@ func (x *TradeExecuted) GetSellOrderId() string {
 	return ""
 }
 
+func (x *TradeExecuted) GetTradeId() string {
+	if x != nil {
+		return x.TradeId
+	}
+	return ""
+}
+
 var File_gridx_trade_v1_trade_events_proto protoreflect.FileDescriptor
 
 const file_gridx_trade_v1_trade_events_proto_rawDesc = "" +
 	"\n" +
-	"!gridx/trade/v1/trade_events.proto\x12\x0egridx.trade.v1\x1a\x1fgoogle/protobuf/timestamp.proto\"\xaf\x04\n" +
+	"!gridx/trade/v1/trade_events.proto\x12\x0egridx.trade.v1\x1a\x1fgoogle/protobuf/timestamp.proto\"\xb5\x04\n" +
 	"\rTradeExecuted\x12\x19\n" +
-	"\bevent_id\x18\x01 \x01(\tR\aeventId\x12\x19\n" +
-	"\btrade_id\x18\x02 \x01(\x04R\atradeId\x12\"\n" +
+	"\bevent_id\x18\x01 \x01(\tR\aeventId\x12\"\n" +
 	"\rbuyer_user_id\x18\x0e \x01(\tR\vbuyerUserId\x12$\n" +
 	"\x0eseller_user_id\x18\x0f \x01(\tR\fsellerUserId\x12'\n" +
 	"\x0fexecution_price\x18\t \x01(\x03R\x0eexecutionPrice\x12'\n" +
@@ -186,7 +185,8 @@ const file_gridx_trade_v1_trade_events_proto_rawDesc = "" +
 	"\x0eseller_grid_id\x18\x11 \x01(\tR\fsellerGridId\x12 \n" +
 	"\fbuy_order_id\x18\x12 \x01(\tR\n" +
 	"buyOrderId\x12\"\n" +
-	"\rsell_order_id\x18\x13 \x01(\tR\vsellOrderIdJ\x04\b\x03\x10\x04J\x04\b\x04\x10\x05J\x04\b\x05\x10\x06J\x04\b\x06\x10\aJ\x04\b\a\x10\bJ\x04\b\b\x10\tR\bbuyer_idR\tseller_idBMZKgithub.com/p2p-energy-trading-platform/go-sdk/v2/gen/gridx/trade/v1;tradev1b\x06proto3"
+	"\rsell_order_id\x18\x13 \x01(\tR\vsellOrderId\x12\x19\n" +
+	"\btrade_id\x18\x14 \x01(\tR\atradeIdJ\x04\b\x02\x10\x03J\x04\b\x03\x10\x04J\x04\b\x04\x10\x05J\x04\b\x05\x10\x06J\x04\b\x06\x10\aJ\x04\b\a\x10\bJ\x04\b\b\x10\tR\bbuyer_idR\tseller_idBMZKgithub.com/p2p-energy-trading-platform/go-sdk/v2/gen/gridx/trade/v1;tradev1b\x06proto3"
 
 var (
 	file_gridx_trade_v1_trade_events_proto_rawDescOnce sync.Once
