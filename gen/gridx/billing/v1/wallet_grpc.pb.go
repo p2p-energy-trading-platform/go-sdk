@@ -19,14 +19,18 @@ import (
 const _ = grpc.SupportPackageIsVersion9
 
 const (
-	WalletService_GetWallet_FullMethodName           = "/gridx.billing.v1.WalletService/GetWallet"
-	WalletService_ListTransactions_FullMethodName    = "/gridx.billing.v1.WalletService/ListTransactions"
-	WalletService_CreateDepositIntent_FullMethodName = "/gridx.billing.v1.WalletService/CreateDepositIntent"
-	WalletService_ConfirmDeposit_FullMethodName      = "/gridx.billing.v1.WalletService/ConfirmDeposit"
-	WalletService_GetDeposit_FullMethodName          = "/gridx.billing.v1.WalletService/GetDeposit"
-	WalletService_RequestWithdrawal_FullMethodName   = "/gridx.billing.v1.WalletService/RequestWithdrawal"
-	WalletService_CancelWithdrawal_FullMethodName    = "/gridx.billing.v1.WalletService/CancelWithdrawal"
-	WalletService_ListWithdrawals_FullMethodName     = "/gridx.billing.v1.WalletService/ListWithdrawals"
+	WalletService_GetWallet_FullMethodName               = "/gridx.billing.v1.WalletService/GetWallet"
+	WalletService_ListTransactions_FullMethodName        = "/gridx.billing.v1.WalletService/ListTransactions"
+	WalletService_CreateDepositIntent_FullMethodName     = "/gridx.billing.v1.WalletService/CreateDepositIntent"
+	WalletService_ConfirmDeposit_FullMethodName          = "/gridx.billing.v1.WalletService/ConfirmDeposit"
+	WalletService_GetDeposit_FullMethodName              = "/gridx.billing.v1.WalletService/GetDeposit"
+	WalletService_RequestWithdrawal_FullMethodName       = "/gridx.billing.v1.WalletService/RequestWithdrawal"
+	WalletService_CancelWithdrawal_FullMethodName        = "/gridx.billing.v1.WalletService/CancelWithdrawal"
+	WalletService_ListWithdrawals_FullMethodName         = "/gridx.billing.v1.WalletService/ListWithdrawals"
+	WalletService_ListPaymentMethods_FullMethodName      = "/gridx.billing.v1.WalletService/ListPaymentMethods"
+	WalletService_CreateCardSetupSession_FullMethodName  = "/gridx.billing.v1.WalletService/CreateCardSetupSession"
+	WalletService_RemovePaymentMethod_FullMethodName     = "/gridx.billing.v1.WalletService/RemovePaymentMethod"
+	WalletService_SetDefaultPaymentMethod_FullMethodName = "/gridx.billing.v1.WalletService/SetDefaultPaymentMethod"
 )
 
 // WalletServiceClient is the client API for WalletService service.
@@ -48,6 +52,13 @@ type WalletServiceClient interface {
 	RequestWithdrawal(ctx context.Context, in *RequestWithdrawalRequest, opts ...grpc.CallOption) (*RequestWithdrawalResponse, error)
 	CancelWithdrawal(ctx context.Context, in *CancelWithdrawalRequest, opts ...grpc.CallOption) (*CancelWithdrawalResponse, error)
 	ListWithdrawals(ctx context.Context, in *ListWithdrawalsRequest, opts ...grpc.CallOption) (*ListWithdrawalsResponse, error)
+	// Saved cards. Card details stay with Stripe; billing keeps only the Stripe
+	// customer id of the wallet.
+	ListPaymentMethods(ctx context.Context, in *ListPaymentMethodsRequest, opts ...grpc.CallOption) (*ListPaymentMethodsResponse, error)
+	// Returns a Stripe-hosted page where the user enters a card to save.
+	CreateCardSetupSession(ctx context.Context, in *CreateCardSetupSessionRequest, opts ...grpc.CallOption) (*CreateCardSetupSessionResponse, error)
+	RemovePaymentMethod(ctx context.Context, in *RemovePaymentMethodRequest, opts ...grpc.CallOption) (*RemovePaymentMethodResponse, error)
+	SetDefaultPaymentMethod(ctx context.Context, in *SetDefaultPaymentMethodRequest, opts ...grpc.CallOption) (*SetDefaultPaymentMethodResponse, error)
 }
 
 type walletServiceClient struct {
@@ -138,6 +149,46 @@ func (c *walletServiceClient) ListWithdrawals(ctx context.Context, in *ListWithd
 	return out, nil
 }
 
+func (c *walletServiceClient) ListPaymentMethods(ctx context.Context, in *ListPaymentMethodsRequest, opts ...grpc.CallOption) (*ListPaymentMethodsResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(ListPaymentMethodsResponse)
+	err := c.cc.Invoke(ctx, WalletService_ListPaymentMethods_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *walletServiceClient) CreateCardSetupSession(ctx context.Context, in *CreateCardSetupSessionRequest, opts ...grpc.CallOption) (*CreateCardSetupSessionResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(CreateCardSetupSessionResponse)
+	err := c.cc.Invoke(ctx, WalletService_CreateCardSetupSession_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *walletServiceClient) RemovePaymentMethod(ctx context.Context, in *RemovePaymentMethodRequest, opts ...grpc.CallOption) (*RemovePaymentMethodResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(RemovePaymentMethodResponse)
+	err := c.cc.Invoke(ctx, WalletService_RemovePaymentMethod_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *walletServiceClient) SetDefaultPaymentMethod(ctx context.Context, in *SetDefaultPaymentMethodRequest, opts ...grpc.CallOption) (*SetDefaultPaymentMethodResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(SetDefaultPaymentMethodResponse)
+	err := c.cc.Invoke(ctx, WalletService_SetDefaultPaymentMethod_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 // WalletServiceServer is the server API for WalletService service.
 // All implementations must embed UnimplementedWalletServiceServer
 // for forward compatibility.
@@ -157,6 +208,13 @@ type WalletServiceServer interface {
 	RequestWithdrawal(context.Context, *RequestWithdrawalRequest) (*RequestWithdrawalResponse, error)
 	CancelWithdrawal(context.Context, *CancelWithdrawalRequest) (*CancelWithdrawalResponse, error)
 	ListWithdrawals(context.Context, *ListWithdrawalsRequest) (*ListWithdrawalsResponse, error)
+	// Saved cards. Card details stay with Stripe; billing keeps only the Stripe
+	// customer id of the wallet.
+	ListPaymentMethods(context.Context, *ListPaymentMethodsRequest) (*ListPaymentMethodsResponse, error)
+	// Returns a Stripe-hosted page where the user enters a card to save.
+	CreateCardSetupSession(context.Context, *CreateCardSetupSessionRequest) (*CreateCardSetupSessionResponse, error)
+	RemovePaymentMethod(context.Context, *RemovePaymentMethodRequest) (*RemovePaymentMethodResponse, error)
+	SetDefaultPaymentMethod(context.Context, *SetDefaultPaymentMethodRequest) (*SetDefaultPaymentMethodResponse, error)
 	mustEmbedUnimplementedWalletServiceServer()
 }
 
@@ -190,6 +248,18 @@ func (UnimplementedWalletServiceServer) CancelWithdrawal(context.Context, *Cance
 }
 func (UnimplementedWalletServiceServer) ListWithdrawals(context.Context, *ListWithdrawalsRequest) (*ListWithdrawalsResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method ListWithdrawals not implemented")
+}
+func (UnimplementedWalletServiceServer) ListPaymentMethods(context.Context, *ListPaymentMethodsRequest) (*ListPaymentMethodsResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method ListPaymentMethods not implemented")
+}
+func (UnimplementedWalletServiceServer) CreateCardSetupSession(context.Context, *CreateCardSetupSessionRequest) (*CreateCardSetupSessionResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method CreateCardSetupSession not implemented")
+}
+func (UnimplementedWalletServiceServer) RemovePaymentMethod(context.Context, *RemovePaymentMethodRequest) (*RemovePaymentMethodResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method RemovePaymentMethod not implemented")
+}
+func (UnimplementedWalletServiceServer) SetDefaultPaymentMethod(context.Context, *SetDefaultPaymentMethodRequest) (*SetDefaultPaymentMethodResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method SetDefaultPaymentMethod not implemented")
 }
 func (UnimplementedWalletServiceServer) mustEmbedUnimplementedWalletServiceServer() {}
 func (UnimplementedWalletServiceServer) testEmbeddedByValue()                       {}
@@ -356,6 +426,78 @@ func _WalletService_ListWithdrawals_Handler(srv interface{}, ctx context.Context
 	return interceptor(ctx, in, info, handler)
 }
 
+func _WalletService_ListPaymentMethods_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ListPaymentMethodsRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(WalletServiceServer).ListPaymentMethods(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: WalletService_ListPaymentMethods_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(WalletServiceServer).ListPaymentMethods(ctx, req.(*ListPaymentMethodsRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _WalletService_CreateCardSetupSession_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(CreateCardSetupSessionRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(WalletServiceServer).CreateCardSetupSession(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: WalletService_CreateCardSetupSession_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(WalletServiceServer).CreateCardSetupSession(ctx, req.(*CreateCardSetupSessionRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _WalletService_RemovePaymentMethod_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(RemovePaymentMethodRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(WalletServiceServer).RemovePaymentMethod(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: WalletService_RemovePaymentMethod_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(WalletServiceServer).RemovePaymentMethod(ctx, req.(*RemovePaymentMethodRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _WalletService_SetDefaultPaymentMethod_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(SetDefaultPaymentMethodRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(WalletServiceServer).SetDefaultPaymentMethod(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: WalletService_SetDefaultPaymentMethod_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(WalletServiceServer).SetDefaultPaymentMethod(ctx, req.(*SetDefaultPaymentMethodRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 // WalletService_ServiceDesc is the grpc.ServiceDesc for WalletService service.
 // It's only intended for direct use with grpc.RegisterService,
 // and not to be introspected or modified (even as a copy)
@@ -394,6 +536,22 @@ var WalletService_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "ListWithdrawals",
 			Handler:    _WalletService_ListWithdrawals_Handler,
+		},
+		{
+			MethodName: "ListPaymentMethods",
+			Handler:    _WalletService_ListPaymentMethods_Handler,
+		},
+		{
+			MethodName: "CreateCardSetupSession",
+			Handler:    _WalletService_CreateCardSetupSession_Handler,
+		},
+		{
+			MethodName: "RemovePaymentMethod",
+			Handler:    _WalletService_RemovePaymentMethod_Handler,
+		},
+		{
+			MethodName: "SetDefaultPaymentMethod",
+			Handler:    _WalletService_SetDefaultPaymentMethod_Handler,
 		},
 	},
 	Streams:  []grpc.StreamDesc{},

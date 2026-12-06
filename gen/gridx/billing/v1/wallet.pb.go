@@ -528,8 +528,12 @@ type CreateDepositIntentRequest struct {
 	Amount         int64                  `protobuf:"varint,2,opt,name=amount,proto3" json:"amount,omitempty"`
 	SuccessUrl     string                 `protobuf:"bytes,3,opt,name=success_url,json=successUrl,proto3" json:"success_url,omitempty"`
 	CancelUrl      string                 `protobuf:"bytes,4,opt,name=cancel_url,json=cancelUrl,proto3" json:"cancel_url,omitempty"`
-	unknownFields  protoimpl.UnknownFields
-	sizeCache      protoimpl.SizeCache
+	// Optional. Charges this saved card at once instead of opening Stripe
+	// Checkout. If the bank asks for 3-D Secure, the deposit's checkout_url is the
+	// bank's page; the user comes back to success_url either way.
+	PaymentMethodId string `protobuf:"bytes,5,opt,name=payment_method_id,json=paymentMethodId,proto3" json:"payment_method_id,omitempty"`
+	unknownFields   protoimpl.UnknownFields
+	sizeCache       protoimpl.SizeCache
 }
 
 func (x *CreateDepositIntentRequest) Reset() {
@@ -586,6 +590,13 @@ func (x *CreateDepositIntentRequest) GetSuccessUrl() string {
 func (x *CreateDepositIntentRequest) GetCancelUrl() string {
 	if x != nil {
 		return x.CancelUrl
+	}
+	return ""
+}
+
+func (x *CreateDepositIntentRequest) GetPaymentMethodId() string {
+	if x != nil {
+		return x.PaymentMethodId
 	}
 	return ""
 }
@@ -1432,6 +1443,427 @@ func (x *ListTransactionsResponse) GetNextPageToken() string {
 	return ""
 }
 
+type PaymentMethod struct {
+	state           protoimpl.MessageState `protogen:"open.v1"`
+	PaymentMethodId string                 `protobuf:"bytes,1,opt,name=payment_method_id,json=paymentMethodId,proto3" json:"payment_method_id,omitempty"`
+	// For example "visa", "mastercard", "amex".
+	Brand         string `protobuf:"bytes,2,opt,name=brand,proto3" json:"brand,omitempty"`
+	Last4         string `protobuf:"bytes,3,opt,name=last4,proto3" json:"last4,omitempty"`
+	ExpMonth      int32  `protobuf:"varint,4,opt,name=exp_month,json=expMonth,proto3" json:"exp_month,omitempty"`
+	ExpYear       int32  `protobuf:"varint,5,opt,name=exp_year,json=expYear,proto3" json:"exp_year,omitempty"`
+	IsDefault     bool   `protobuf:"varint,6,opt,name=is_default,json=isDefault,proto3" json:"is_default,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *PaymentMethod) Reset() {
+	*x = PaymentMethod{}
+	mi := &file_gridx_billing_v1_wallet_proto_msgTypes[20]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *PaymentMethod) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*PaymentMethod) ProtoMessage() {}
+
+func (x *PaymentMethod) ProtoReflect() protoreflect.Message {
+	mi := &file_gridx_billing_v1_wallet_proto_msgTypes[20]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use PaymentMethod.ProtoReflect.Descriptor instead.
+func (*PaymentMethod) Descriptor() ([]byte, []int) {
+	return file_gridx_billing_v1_wallet_proto_rawDescGZIP(), []int{20}
+}
+
+func (x *PaymentMethod) GetPaymentMethodId() string {
+	if x != nil {
+		return x.PaymentMethodId
+	}
+	return ""
+}
+
+func (x *PaymentMethod) GetBrand() string {
+	if x != nil {
+		return x.Brand
+	}
+	return ""
+}
+
+func (x *PaymentMethod) GetLast4() string {
+	if x != nil {
+		return x.Last4
+	}
+	return ""
+}
+
+func (x *PaymentMethod) GetExpMonth() int32 {
+	if x != nil {
+		return x.ExpMonth
+	}
+	return 0
+}
+
+func (x *PaymentMethod) GetExpYear() int32 {
+	if x != nil {
+		return x.ExpYear
+	}
+	return 0
+}
+
+func (x *PaymentMethod) GetIsDefault() bool {
+	if x != nil {
+		return x.IsDefault
+	}
+	return false
+}
+
+type ListPaymentMethodsRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ListPaymentMethodsRequest) Reset() {
+	*x = ListPaymentMethodsRequest{}
+	mi := &file_gridx_billing_v1_wallet_proto_msgTypes[21]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ListPaymentMethodsRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ListPaymentMethodsRequest) ProtoMessage() {}
+
+func (x *ListPaymentMethodsRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_gridx_billing_v1_wallet_proto_msgTypes[21]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ListPaymentMethodsRequest.ProtoReflect.Descriptor instead.
+func (*ListPaymentMethodsRequest) Descriptor() ([]byte, []int) {
+	return file_gridx_billing_v1_wallet_proto_rawDescGZIP(), []int{21}
+}
+
+type ListPaymentMethodsResponse struct {
+	state          protoimpl.MessageState `protogen:"open.v1"`
+	PaymentMethods []*PaymentMethod       `protobuf:"bytes,1,rep,name=payment_methods,json=paymentMethods,proto3" json:"payment_methods,omitempty"`
+	unknownFields  protoimpl.UnknownFields
+	sizeCache      protoimpl.SizeCache
+}
+
+func (x *ListPaymentMethodsResponse) Reset() {
+	*x = ListPaymentMethodsResponse{}
+	mi := &file_gridx_billing_v1_wallet_proto_msgTypes[22]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ListPaymentMethodsResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ListPaymentMethodsResponse) ProtoMessage() {}
+
+func (x *ListPaymentMethodsResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_gridx_billing_v1_wallet_proto_msgTypes[22]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ListPaymentMethodsResponse.ProtoReflect.Descriptor instead.
+func (*ListPaymentMethodsResponse) Descriptor() ([]byte, []int) {
+	return file_gridx_billing_v1_wallet_proto_rawDescGZIP(), []int{22}
+}
+
+func (x *ListPaymentMethodsResponse) GetPaymentMethods() []*PaymentMethod {
+	if x != nil {
+		return x.PaymentMethods
+	}
+	return nil
+}
+
+type CreateCardSetupSessionRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	SuccessUrl    string                 `protobuf:"bytes,1,opt,name=success_url,json=successUrl,proto3" json:"success_url,omitempty"`
+	CancelUrl     string                 `protobuf:"bytes,2,opt,name=cancel_url,json=cancelUrl,proto3" json:"cancel_url,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *CreateCardSetupSessionRequest) Reset() {
+	*x = CreateCardSetupSessionRequest{}
+	mi := &file_gridx_billing_v1_wallet_proto_msgTypes[23]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *CreateCardSetupSessionRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*CreateCardSetupSessionRequest) ProtoMessage() {}
+
+func (x *CreateCardSetupSessionRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_gridx_billing_v1_wallet_proto_msgTypes[23]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use CreateCardSetupSessionRequest.ProtoReflect.Descriptor instead.
+func (*CreateCardSetupSessionRequest) Descriptor() ([]byte, []int) {
+	return file_gridx_billing_v1_wallet_proto_rawDescGZIP(), []int{23}
+}
+
+func (x *CreateCardSetupSessionRequest) GetSuccessUrl() string {
+	if x != nil {
+		return x.SuccessUrl
+	}
+	return ""
+}
+
+func (x *CreateCardSetupSessionRequest) GetCancelUrl() string {
+	if x != nil {
+		return x.CancelUrl
+	}
+	return ""
+}
+
+type CreateCardSetupSessionResponse struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	CheckoutUrl   string                 `protobuf:"bytes,1,opt,name=checkout_url,json=checkoutUrl,proto3" json:"checkout_url,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *CreateCardSetupSessionResponse) Reset() {
+	*x = CreateCardSetupSessionResponse{}
+	mi := &file_gridx_billing_v1_wallet_proto_msgTypes[24]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *CreateCardSetupSessionResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*CreateCardSetupSessionResponse) ProtoMessage() {}
+
+func (x *CreateCardSetupSessionResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_gridx_billing_v1_wallet_proto_msgTypes[24]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use CreateCardSetupSessionResponse.ProtoReflect.Descriptor instead.
+func (*CreateCardSetupSessionResponse) Descriptor() ([]byte, []int) {
+	return file_gridx_billing_v1_wallet_proto_rawDescGZIP(), []int{24}
+}
+
+func (x *CreateCardSetupSessionResponse) GetCheckoutUrl() string {
+	if x != nil {
+		return x.CheckoutUrl
+	}
+	return ""
+}
+
+type RemovePaymentMethodRequest struct {
+	state           protoimpl.MessageState `protogen:"open.v1"`
+	PaymentMethodId string                 `protobuf:"bytes,1,opt,name=payment_method_id,json=paymentMethodId,proto3" json:"payment_method_id,omitempty"`
+	unknownFields   protoimpl.UnknownFields
+	sizeCache       protoimpl.SizeCache
+}
+
+func (x *RemovePaymentMethodRequest) Reset() {
+	*x = RemovePaymentMethodRequest{}
+	mi := &file_gridx_billing_v1_wallet_proto_msgTypes[25]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *RemovePaymentMethodRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*RemovePaymentMethodRequest) ProtoMessage() {}
+
+func (x *RemovePaymentMethodRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_gridx_billing_v1_wallet_proto_msgTypes[25]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use RemovePaymentMethodRequest.ProtoReflect.Descriptor instead.
+func (*RemovePaymentMethodRequest) Descriptor() ([]byte, []int) {
+	return file_gridx_billing_v1_wallet_proto_rawDescGZIP(), []int{25}
+}
+
+func (x *RemovePaymentMethodRequest) GetPaymentMethodId() string {
+	if x != nil {
+		return x.PaymentMethodId
+	}
+	return ""
+}
+
+type RemovePaymentMethodResponse struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *RemovePaymentMethodResponse) Reset() {
+	*x = RemovePaymentMethodResponse{}
+	mi := &file_gridx_billing_v1_wallet_proto_msgTypes[26]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *RemovePaymentMethodResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*RemovePaymentMethodResponse) ProtoMessage() {}
+
+func (x *RemovePaymentMethodResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_gridx_billing_v1_wallet_proto_msgTypes[26]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use RemovePaymentMethodResponse.ProtoReflect.Descriptor instead.
+func (*RemovePaymentMethodResponse) Descriptor() ([]byte, []int) {
+	return file_gridx_billing_v1_wallet_proto_rawDescGZIP(), []int{26}
+}
+
+type SetDefaultPaymentMethodRequest struct {
+	state           protoimpl.MessageState `protogen:"open.v1"`
+	PaymentMethodId string                 `protobuf:"bytes,1,opt,name=payment_method_id,json=paymentMethodId,proto3" json:"payment_method_id,omitempty"`
+	unknownFields   protoimpl.UnknownFields
+	sizeCache       protoimpl.SizeCache
+}
+
+func (x *SetDefaultPaymentMethodRequest) Reset() {
+	*x = SetDefaultPaymentMethodRequest{}
+	mi := &file_gridx_billing_v1_wallet_proto_msgTypes[27]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *SetDefaultPaymentMethodRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*SetDefaultPaymentMethodRequest) ProtoMessage() {}
+
+func (x *SetDefaultPaymentMethodRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_gridx_billing_v1_wallet_proto_msgTypes[27]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use SetDefaultPaymentMethodRequest.ProtoReflect.Descriptor instead.
+func (*SetDefaultPaymentMethodRequest) Descriptor() ([]byte, []int) {
+	return file_gridx_billing_v1_wallet_proto_rawDescGZIP(), []int{27}
+}
+
+func (x *SetDefaultPaymentMethodRequest) GetPaymentMethodId() string {
+	if x != nil {
+		return x.PaymentMethodId
+	}
+	return ""
+}
+
+type SetDefaultPaymentMethodResponse struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *SetDefaultPaymentMethodResponse) Reset() {
+	*x = SetDefaultPaymentMethodResponse{}
+	mi := &file_gridx_billing_v1_wallet_proto_msgTypes[28]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *SetDefaultPaymentMethodResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*SetDefaultPaymentMethodResponse) ProtoMessage() {}
+
+func (x *SetDefaultPaymentMethodResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_gridx_billing_v1_wallet_proto_msgTypes[28]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use SetDefaultPaymentMethodResponse.ProtoReflect.Descriptor instead.
+func (*SetDefaultPaymentMethodResponse) Descriptor() ([]byte, []int) {
+	return file_gridx_billing_v1_wallet_proto_rawDescGZIP(), []int{28}
+}
+
 var File_gridx_billing_v1_wallet_proto protoreflect.FileDescriptor
 
 const file_gridx_billing_v1_wallet_proto_rawDesc = "" +
@@ -1460,14 +1892,15 @@ const file_gridx_billing_v1_wallet_proto_rawDesc = "" +
 	"\n" +
 	"expires_at\x18\a \x01(\v2\x1a.google.protobuf.TimestampR\texpiresAt\x129\n" +
 	"\n" +
-	"created_at\x18\b \x01(\v2\x1a.google.protobuf.TimestampR\tcreatedAt\"\x9d\x01\n" +
+	"created_at\x18\b \x01(\v2\x1a.google.protobuf.TimestampR\tcreatedAt\"\xc9\x01\n" +
 	"\x1aCreateDepositIntentRequest\x12'\n" +
 	"\x0fidempotency_key\x18\x01 \x01(\tR\x0eidempotencyKey\x12\x16\n" +
 	"\x06amount\x18\x02 \x01(\x03R\x06amount\x12\x1f\n" +
 	"\vsuccess_url\x18\x03 \x01(\tR\n" +
 	"successUrl\x12\x1d\n" +
 	"\n" +
-	"cancel_url\x18\x04 \x01(\tR\tcancelUrl\"X\n" +
+	"cancel_url\x18\x04 \x01(\tR\tcancelUrl\x12*\n" +
+	"\x11payment_method_id\x18\x05 \x01(\tR\x0fpaymentMethodId\"X\n" +
 	"\x1bCreateDepositIntentResponse\x129\n" +
 	"\adeposit\x18\x01 \x01(\v2\x1f.gridx.billing.v1.DepositIntentR\adeposit\"\xbe\x01\n" +
 	"\x15ConfirmDepositRequest\x12\x19\n" +
@@ -1535,7 +1968,31 @@ const file_gridx_billing_v1_wallet_proto_rawDesc = "" +
 	"\freference_id\x18\b \x01(\tR\vreferenceId\"\x89\x01\n" +
 	"\x18ListTransactionsResponse\x12E\n" +
 	"\ftransactions\x18\x01 \x03(\v2!.gridx.billing.v1.TransactionItemR\ftransactions\x12&\n" +
-	"\x0fnext_page_token\x18\x02 \x01(\tR\rnextPageToken*{\n" +
+	"\x0fnext_page_token\x18\x02 \x01(\tR\rnextPageToken\"\xbe\x01\n" +
+	"\rPaymentMethod\x12*\n" +
+	"\x11payment_method_id\x18\x01 \x01(\tR\x0fpaymentMethodId\x12\x14\n" +
+	"\x05brand\x18\x02 \x01(\tR\x05brand\x12\x14\n" +
+	"\x05last4\x18\x03 \x01(\tR\x05last4\x12\x1b\n" +
+	"\texp_month\x18\x04 \x01(\x05R\bexpMonth\x12\x19\n" +
+	"\bexp_year\x18\x05 \x01(\x05R\aexpYear\x12\x1d\n" +
+	"\n" +
+	"is_default\x18\x06 \x01(\bR\tisDefault\"\x1b\n" +
+	"\x19ListPaymentMethodsRequest\"f\n" +
+	"\x1aListPaymentMethodsResponse\x12H\n" +
+	"\x0fpayment_methods\x18\x01 \x03(\v2\x1f.gridx.billing.v1.PaymentMethodR\x0epaymentMethods\"_\n" +
+	"\x1dCreateCardSetupSessionRequest\x12\x1f\n" +
+	"\vsuccess_url\x18\x01 \x01(\tR\n" +
+	"successUrl\x12\x1d\n" +
+	"\n" +
+	"cancel_url\x18\x02 \x01(\tR\tcancelUrl\"C\n" +
+	"\x1eCreateCardSetupSessionResponse\x12!\n" +
+	"\fcheckout_url\x18\x01 \x01(\tR\vcheckoutUrl\"H\n" +
+	"\x1aRemovePaymentMethodRequest\x12*\n" +
+	"\x11payment_method_id\x18\x01 \x01(\tR\x0fpaymentMethodId\"\x1d\n" +
+	"\x1bRemovePaymentMethodResponse\"L\n" +
+	"\x1eSetDefaultPaymentMethodRequest\x12*\n" +
+	"\x11payment_method_id\x18\x01 \x01(\tR\x0fpaymentMethodId\"!\n" +
+	"\x1fSetDefaultPaymentMethodResponse*{\n" +
 	"\fWalletStatus\x12\x1d\n" +
 	"\x19WALLET_STATUS_UNSPECIFIED\x10\x00\x12\x18\n" +
 	"\x14WALLET_STATUS_ACTIVE\x10\x01\x12\x18\n" +
@@ -1560,7 +2017,8 @@ const file_gridx_billing_v1_wallet_proto_rawDesc = "" +
 	"\x11TransactionStatus\x12\"\n" +
 	"\x1eTRANSACTION_STATUS_UNSPECIFIED\x10\x00\x12\x1e\n" +
 	"\x1aTRANSACTION_STATUS_PENDING\x10\x01\x12 \n" +
-	"\x1cTRANSACTION_STATUS_COMPLETED\x10\x022\xc3\x06\n" +
+	"\x1cTRANSACTION_STATUS_COMPLETED\x10\x022\xa5\n" +
+	"\n" +
 	"\rWalletService\x12T\n" +
 	"\tGetWallet\x12\".gridx.billing.v1.GetWalletRequest\x1a#.gridx.billing.v1.GetWalletResponse\x12i\n" +
 	"\x10ListTransactions\x12).gridx.billing.v1.ListTransactionsRequest\x1a*.gridx.billing.v1.ListTransactionsResponse\x12r\n" +
@@ -1570,7 +2028,11 @@ const file_gridx_billing_v1_wallet_proto_rawDesc = "" +
 	"GetDeposit\x12#.gridx.billing.v1.GetDepositRequest\x1a$.gridx.billing.v1.GetDepositResponse\x12l\n" +
 	"\x11RequestWithdrawal\x12*.gridx.billing.v1.RequestWithdrawalRequest\x1a+.gridx.billing.v1.RequestWithdrawalResponse\x12i\n" +
 	"\x10CancelWithdrawal\x12).gridx.billing.v1.CancelWithdrawalRequest\x1a*.gridx.billing.v1.CancelWithdrawalResponse\x12f\n" +
-	"\x0fListWithdrawals\x12(.gridx.billing.v1.ListWithdrawalsRequest\x1a).gridx.billing.v1.ListWithdrawalsResponseBQZOgithub.com/p2p-energy-trading-platform/go-sdk/v2/gen/gridx/billing/v1;billingv1b\x06proto3"
+	"\x0fListWithdrawals\x12(.gridx.billing.v1.ListWithdrawalsRequest\x1a).gridx.billing.v1.ListWithdrawalsResponse\x12o\n" +
+	"\x12ListPaymentMethods\x12+.gridx.billing.v1.ListPaymentMethodsRequest\x1a,.gridx.billing.v1.ListPaymentMethodsResponse\x12{\n" +
+	"\x16CreateCardSetupSession\x12/.gridx.billing.v1.CreateCardSetupSessionRequest\x1a0.gridx.billing.v1.CreateCardSetupSessionResponse\x12r\n" +
+	"\x13RemovePaymentMethod\x12,.gridx.billing.v1.RemovePaymentMethodRequest\x1a-.gridx.billing.v1.RemovePaymentMethodResponse\x12~\n" +
+	"\x17SetDefaultPaymentMethod\x120.gridx.billing.v1.SetDefaultPaymentMethodRequest\x1a1.gridx.billing.v1.SetDefaultPaymentMethodResponseBQZOgithub.com/p2p-energy-trading-platform/go-sdk/v2/gen/gridx/billing/v1;billingv1b\x06proto3"
 
 var (
 	file_gridx_billing_v1_wallet_proto_rawDescOnce sync.Once
@@ -1585,76 +2047,94 @@ func file_gridx_billing_v1_wallet_proto_rawDescGZIP() []byte {
 }
 
 var file_gridx_billing_v1_wallet_proto_enumTypes = make([]protoimpl.EnumInfo, 4)
-var file_gridx_billing_v1_wallet_proto_msgTypes = make([]protoimpl.MessageInfo, 21)
+var file_gridx_billing_v1_wallet_proto_msgTypes = make([]protoimpl.MessageInfo, 30)
 var file_gridx_billing_v1_wallet_proto_goTypes = []any{
-	(WalletStatus)(0),                   // 0: gridx.billing.v1.WalletStatus
-	(DepositStatus)(0),                  // 1: gridx.billing.v1.DepositStatus
-	(WithdrawalStatus)(0),               // 2: gridx.billing.v1.WithdrawalStatus
-	(TransactionStatus)(0),              // 3: gridx.billing.v1.TransactionStatus
-	(*Wallet)(nil),                      // 4: gridx.billing.v1.Wallet
-	(*GetWalletRequest)(nil),            // 5: gridx.billing.v1.GetWalletRequest
-	(*GetWalletResponse)(nil),           // 6: gridx.billing.v1.GetWalletResponse
-	(*DepositIntent)(nil),               // 7: gridx.billing.v1.DepositIntent
-	(*CreateDepositIntentRequest)(nil),  // 8: gridx.billing.v1.CreateDepositIntentRequest
-	(*CreateDepositIntentResponse)(nil), // 9: gridx.billing.v1.CreateDepositIntentResponse
-	(*ConfirmDepositRequest)(nil),       // 10: gridx.billing.v1.ConfirmDepositRequest
-	(*ConfirmDepositResponse)(nil),      // 11: gridx.billing.v1.ConfirmDepositResponse
-	(*GetDepositRequest)(nil),           // 12: gridx.billing.v1.GetDepositRequest
-	(*GetDepositResponse)(nil),          // 13: gridx.billing.v1.GetDepositResponse
-	(*Withdrawal)(nil),                  // 14: gridx.billing.v1.Withdrawal
-	(*RequestWithdrawalRequest)(nil),    // 15: gridx.billing.v1.RequestWithdrawalRequest
-	(*RequestWithdrawalResponse)(nil),   // 16: gridx.billing.v1.RequestWithdrawalResponse
-	(*CancelWithdrawalRequest)(nil),     // 17: gridx.billing.v1.CancelWithdrawalRequest
-	(*CancelWithdrawalResponse)(nil),    // 18: gridx.billing.v1.CancelWithdrawalResponse
-	(*ListWithdrawalsRequest)(nil),      // 19: gridx.billing.v1.ListWithdrawalsRequest
-	(*ListWithdrawalsResponse)(nil),     // 20: gridx.billing.v1.ListWithdrawalsResponse
-	(*ListTransactionsRequest)(nil),     // 21: gridx.billing.v1.ListTransactionsRequest
-	(*TransactionItem)(nil),             // 22: gridx.billing.v1.TransactionItem
-	(*ListTransactionsResponse)(nil),    // 23: gridx.billing.v1.ListTransactionsResponse
-	nil,                                 // 24: gridx.billing.v1.ConfirmDepositRequest.HeadersEntry
-	(*timestamppb.Timestamp)(nil),       // 25: google.protobuf.Timestamp
+	(WalletStatus)(0),                       // 0: gridx.billing.v1.WalletStatus
+	(DepositStatus)(0),                      // 1: gridx.billing.v1.DepositStatus
+	(WithdrawalStatus)(0),                   // 2: gridx.billing.v1.WithdrawalStatus
+	(TransactionStatus)(0),                  // 3: gridx.billing.v1.TransactionStatus
+	(*Wallet)(nil),                          // 4: gridx.billing.v1.Wallet
+	(*GetWalletRequest)(nil),                // 5: gridx.billing.v1.GetWalletRequest
+	(*GetWalletResponse)(nil),               // 6: gridx.billing.v1.GetWalletResponse
+	(*DepositIntent)(nil),                   // 7: gridx.billing.v1.DepositIntent
+	(*CreateDepositIntentRequest)(nil),      // 8: gridx.billing.v1.CreateDepositIntentRequest
+	(*CreateDepositIntentResponse)(nil),     // 9: gridx.billing.v1.CreateDepositIntentResponse
+	(*ConfirmDepositRequest)(nil),           // 10: gridx.billing.v1.ConfirmDepositRequest
+	(*ConfirmDepositResponse)(nil),          // 11: gridx.billing.v1.ConfirmDepositResponse
+	(*GetDepositRequest)(nil),               // 12: gridx.billing.v1.GetDepositRequest
+	(*GetDepositResponse)(nil),              // 13: gridx.billing.v1.GetDepositResponse
+	(*Withdrawal)(nil),                      // 14: gridx.billing.v1.Withdrawal
+	(*RequestWithdrawalRequest)(nil),        // 15: gridx.billing.v1.RequestWithdrawalRequest
+	(*RequestWithdrawalResponse)(nil),       // 16: gridx.billing.v1.RequestWithdrawalResponse
+	(*CancelWithdrawalRequest)(nil),         // 17: gridx.billing.v1.CancelWithdrawalRequest
+	(*CancelWithdrawalResponse)(nil),        // 18: gridx.billing.v1.CancelWithdrawalResponse
+	(*ListWithdrawalsRequest)(nil),          // 19: gridx.billing.v1.ListWithdrawalsRequest
+	(*ListWithdrawalsResponse)(nil),         // 20: gridx.billing.v1.ListWithdrawalsResponse
+	(*ListTransactionsRequest)(nil),         // 21: gridx.billing.v1.ListTransactionsRequest
+	(*TransactionItem)(nil),                 // 22: gridx.billing.v1.TransactionItem
+	(*ListTransactionsResponse)(nil),        // 23: gridx.billing.v1.ListTransactionsResponse
+	(*PaymentMethod)(nil),                   // 24: gridx.billing.v1.PaymentMethod
+	(*ListPaymentMethodsRequest)(nil),       // 25: gridx.billing.v1.ListPaymentMethodsRequest
+	(*ListPaymentMethodsResponse)(nil),      // 26: gridx.billing.v1.ListPaymentMethodsResponse
+	(*CreateCardSetupSessionRequest)(nil),   // 27: gridx.billing.v1.CreateCardSetupSessionRequest
+	(*CreateCardSetupSessionResponse)(nil),  // 28: gridx.billing.v1.CreateCardSetupSessionResponse
+	(*RemovePaymentMethodRequest)(nil),      // 29: gridx.billing.v1.RemovePaymentMethodRequest
+	(*RemovePaymentMethodResponse)(nil),     // 30: gridx.billing.v1.RemovePaymentMethodResponse
+	(*SetDefaultPaymentMethodRequest)(nil),  // 31: gridx.billing.v1.SetDefaultPaymentMethodRequest
+	(*SetDefaultPaymentMethodResponse)(nil), // 32: gridx.billing.v1.SetDefaultPaymentMethodResponse
+	nil,                                     // 33: gridx.billing.v1.ConfirmDepositRequest.HeadersEntry
+	(*timestamppb.Timestamp)(nil),           // 34: google.protobuf.Timestamp
 }
 var file_gridx_billing_v1_wallet_proto_depIdxs = []int32{
 	0,  // 0: gridx.billing.v1.Wallet.status:type_name -> gridx.billing.v1.WalletStatus
-	25, // 1: gridx.billing.v1.Wallet.updated_at:type_name -> google.protobuf.Timestamp
+	34, // 1: gridx.billing.v1.Wallet.updated_at:type_name -> google.protobuf.Timestamp
 	4,  // 2: gridx.billing.v1.GetWalletResponse.wallet:type_name -> gridx.billing.v1.Wallet
 	1,  // 3: gridx.billing.v1.DepositIntent.status:type_name -> gridx.billing.v1.DepositStatus
-	25, // 4: gridx.billing.v1.DepositIntent.expires_at:type_name -> google.protobuf.Timestamp
-	25, // 5: gridx.billing.v1.DepositIntent.created_at:type_name -> google.protobuf.Timestamp
+	34, // 4: gridx.billing.v1.DepositIntent.expires_at:type_name -> google.protobuf.Timestamp
+	34, // 5: gridx.billing.v1.DepositIntent.created_at:type_name -> google.protobuf.Timestamp
 	7,  // 6: gridx.billing.v1.CreateDepositIntentResponse.deposit:type_name -> gridx.billing.v1.DepositIntent
-	24, // 7: gridx.billing.v1.ConfirmDepositRequest.headers:type_name -> gridx.billing.v1.ConfirmDepositRequest.HeadersEntry
+	33, // 7: gridx.billing.v1.ConfirmDepositRequest.headers:type_name -> gridx.billing.v1.ConfirmDepositRequest.HeadersEntry
 	1,  // 8: gridx.billing.v1.ConfirmDepositResponse.status:type_name -> gridx.billing.v1.DepositStatus
 	7,  // 9: gridx.billing.v1.GetDepositResponse.deposit:type_name -> gridx.billing.v1.DepositIntent
 	2,  // 10: gridx.billing.v1.Withdrawal.status:type_name -> gridx.billing.v1.WithdrawalStatus
-	25, // 11: gridx.billing.v1.Withdrawal.created_at:type_name -> google.protobuf.Timestamp
-	25, // 12: gridx.billing.v1.Withdrawal.updated_at:type_name -> google.protobuf.Timestamp
+	34, // 11: gridx.billing.v1.Withdrawal.created_at:type_name -> google.protobuf.Timestamp
+	34, // 12: gridx.billing.v1.Withdrawal.updated_at:type_name -> google.protobuf.Timestamp
 	14, // 13: gridx.billing.v1.RequestWithdrawalResponse.withdrawal:type_name -> gridx.billing.v1.Withdrawal
 	14, // 14: gridx.billing.v1.CancelWithdrawalResponse.withdrawal:type_name -> gridx.billing.v1.Withdrawal
 	14, // 15: gridx.billing.v1.ListWithdrawalsResponse.withdrawals:type_name -> gridx.billing.v1.Withdrawal
-	25, // 16: gridx.billing.v1.TransactionItem.created_at:type_name -> google.protobuf.Timestamp
+	34, // 16: gridx.billing.v1.TransactionItem.created_at:type_name -> google.protobuf.Timestamp
 	3,  // 17: gridx.billing.v1.TransactionItem.status:type_name -> gridx.billing.v1.TransactionStatus
 	22, // 18: gridx.billing.v1.ListTransactionsResponse.transactions:type_name -> gridx.billing.v1.TransactionItem
-	5,  // 19: gridx.billing.v1.WalletService.GetWallet:input_type -> gridx.billing.v1.GetWalletRequest
-	21, // 20: gridx.billing.v1.WalletService.ListTransactions:input_type -> gridx.billing.v1.ListTransactionsRequest
-	8,  // 21: gridx.billing.v1.WalletService.CreateDepositIntent:input_type -> gridx.billing.v1.CreateDepositIntentRequest
-	10, // 22: gridx.billing.v1.WalletService.ConfirmDeposit:input_type -> gridx.billing.v1.ConfirmDepositRequest
-	12, // 23: gridx.billing.v1.WalletService.GetDeposit:input_type -> gridx.billing.v1.GetDepositRequest
-	15, // 24: gridx.billing.v1.WalletService.RequestWithdrawal:input_type -> gridx.billing.v1.RequestWithdrawalRequest
-	17, // 25: gridx.billing.v1.WalletService.CancelWithdrawal:input_type -> gridx.billing.v1.CancelWithdrawalRequest
-	19, // 26: gridx.billing.v1.WalletService.ListWithdrawals:input_type -> gridx.billing.v1.ListWithdrawalsRequest
-	6,  // 27: gridx.billing.v1.WalletService.GetWallet:output_type -> gridx.billing.v1.GetWalletResponse
-	23, // 28: gridx.billing.v1.WalletService.ListTransactions:output_type -> gridx.billing.v1.ListTransactionsResponse
-	9,  // 29: gridx.billing.v1.WalletService.CreateDepositIntent:output_type -> gridx.billing.v1.CreateDepositIntentResponse
-	11, // 30: gridx.billing.v1.WalletService.ConfirmDeposit:output_type -> gridx.billing.v1.ConfirmDepositResponse
-	13, // 31: gridx.billing.v1.WalletService.GetDeposit:output_type -> gridx.billing.v1.GetDepositResponse
-	16, // 32: gridx.billing.v1.WalletService.RequestWithdrawal:output_type -> gridx.billing.v1.RequestWithdrawalResponse
-	18, // 33: gridx.billing.v1.WalletService.CancelWithdrawal:output_type -> gridx.billing.v1.CancelWithdrawalResponse
-	20, // 34: gridx.billing.v1.WalletService.ListWithdrawals:output_type -> gridx.billing.v1.ListWithdrawalsResponse
-	27, // [27:35] is the sub-list for method output_type
-	19, // [19:27] is the sub-list for method input_type
-	19, // [19:19] is the sub-list for extension type_name
-	19, // [19:19] is the sub-list for extension extendee
-	0,  // [0:19] is the sub-list for field type_name
+	24, // 19: gridx.billing.v1.ListPaymentMethodsResponse.payment_methods:type_name -> gridx.billing.v1.PaymentMethod
+	5,  // 20: gridx.billing.v1.WalletService.GetWallet:input_type -> gridx.billing.v1.GetWalletRequest
+	21, // 21: gridx.billing.v1.WalletService.ListTransactions:input_type -> gridx.billing.v1.ListTransactionsRequest
+	8,  // 22: gridx.billing.v1.WalletService.CreateDepositIntent:input_type -> gridx.billing.v1.CreateDepositIntentRequest
+	10, // 23: gridx.billing.v1.WalletService.ConfirmDeposit:input_type -> gridx.billing.v1.ConfirmDepositRequest
+	12, // 24: gridx.billing.v1.WalletService.GetDeposit:input_type -> gridx.billing.v1.GetDepositRequest
+	15, // 25: gridx.billing.v1.WalletService.RequestWithdrawal:input_type -> gridx.billing.v1.RequestWithdrawalRequest
+	17, // 26: gridx.billing.v1.WalletService.CancelWithdrawal:input_type -> gridx.billing.v1.CancelWithdrawalRequest
+	19, // 27: gridx.billing.v1.WalletService.ListWithdrawals:input_type -> gridx.billing.v1.ListWithdrawalsRequest
+	25, // 28: gridx.billing.v1.WalletService.ListPaymentMethods:input_type -> gridx.billing.v1.ListPaymentMethodsRequest
+	27, // 29: gridx.billing.v1.WalletService.CreateCardSetupSession:input_type -> gridx.billing.v1.CreateCardSetupSessionRequest
+	29, // 30: gridx.billing.v1.WalletService.RemovePaymentMethod:input_type -> gridx.billing.v1.RemovePaymentMethodRequest
+	31, // 31: gridx.billing.v1.WalletService.SetDefaultPaymentMethod:input_type -> gridx.billing.v1.SetDefaultPaymentMethodRequest
+	6,  // 32: gridx.billing.v1.WalletService.GetWallet:output_type -> gridx.billing.v1.GetWalletResponse
+	23, // 33: gridx.billing.v1.WalletService.ListTransactions:output_type -> gridx.billing.v1.ListTransactionsResponse
+	9,  // 34: gridx.billing.v1.WalletService.CreateDepositIntent:output_type -> gridx.billing.v1.CreateDepositIntentResponse
+	11, // 35: gridx.billing.v1.WalletService.ConfirmDeposit:output_type -> gridx.billing.v1.ConfirmDepositResponse
+	13, // 36: gridx.billing.v1.WalletService.GetDeposit:output_type -> gridx.billing.v1.GetDepositResponse
+	16, // 37: gridx.billing.v1.WalletService.RequestWithdrawal:output_type -> gridx.billing.v1.RequestWithdrawalResponse
+	18, // 38: gridx.billing.v1.WalletService.CancelWithdrawal:output_type -> gridx.billing.v1.CancelWithdrawalResponse
+	20, // 39: gridx.billing.v1.WalletService.ListWithdrawals:output_type -> gridx.billing.v1.ListWithdrawalsResponse
+	26, // 40: gridx.billing.v1.WalletService.ListPaymentMethods:output_type -> gridx.billing.v1.ListPaymentMethodsResponse
+	28, // 41: gridx.billing.v1.WalletService.CreateCardSetupSession:output_type -> gridx.billing.v1.CreateCardSetupSessionResponse
+	30, // 42: gridx.billing.v1.WalletService.RemovePaymentMethod:output_type -> gridx.billing.v1.RemovePaymentMethodResponse
+	32, // 43: gridx.billing.v1.WalletService.SetDefaultPaymentMethod:output_type -> gridx.billing.v1.SetDefaultPaymentMethodResponse
+	32, // [32:44] is the sub-list for method output_type
+	20, // [20:32] is the sub-list for method input_type
+	20, // [20:20] is the sub-list for extension type_name
+	20, // [20:20] is the sub-list for extension extendee
+	0,  // [0:20] is the sub-list for field type_name
 }
 
 func init() { file_gridx_billing_v1_wallet_proto_init() }
@@ -1668,7 +2148,7 @@ func file_gridx_billing_v1_wallet_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_gridx_billing_v1_wallet_proto_rawDesc), len(file_gridx_billing_v1_wallet_proto_rawDesc)),
 			NumEnums:      4,
-			NumMessages:   21,
+			NumMessages:   30,
 			NumExtensions: 0,
 			NumServices:   1,
 		},
