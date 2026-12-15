@@ -133,9 +133,9 @@ type ReserveCreditsRequest struct {
 	OrderId   string                 `protobuf:"bytes,2,opt,name=order_id,json=orderId,proto3" json:"order_id,omitempty"`
 	OrderType OrderType              `protobuf:"varint,3,opt,name=order_type,json=orderType,proto3,enum=gridx.billing.v1.OrderType" json:"order_type,omitempty"`
 	QtyWh     int64                  `protobuf:"varint,4,opt,name=qty_wh,json=qtyWh,proto3" json:"qty_wh,omitempty"`
-	// LIMIT: the order's limit price.
-	// MARKET: the price collar, the worst price the buyer accepts. Required, set by
-	// OMS. The matching engine must never fill the order above this price.
+	// Maximum energy price plus grid fee, in LKR minor units per kWh.
+	// Excludes the buyer platform fee.
+	// LIMIT uses the order limit. MARKET uses the price collar.
 	MaxPricePerKwh int64 `protobuf:"varint,5,opt,name=max_price_per_kwh,json=maxPricePerKwh,proto3" json:"max_price_per_kwh,omitempty"`
 	// Optional safety-net expiry.
 	ExpiresAt     *timestamppb.Timestamp `protobuf:"bytes,6,opt,name=expires_at,json=expiresAt,proto3" json:"expires_at,omitempty"`
@@ -382,13 +382,17 @@ type SettleTradeRequest struct {
 	BuyerUserId  string                 `protobuf:"bytes,4,opt,name=buyer_user_id,json=buyerUserId,proto3" json:"buyer_user_id,omitempty"`
 	SellerUserId string                 `protobuf:"bytes,5,opt,name=seller_user_id,json=sellerUserId,proto3" json:"seller_user_id,omitempty"`
 	QtyWh        int64                  `protobuf:"varint,6,opt,name=qty_wh,json=qtyWh,proto3" json:"qty_wh,omitempty"`
-	// Execution price. Must not exceed the buy order's reserved maximum price.
+	// Seller's executed energy price in LKR minor units per kWh.
+	// Excludes the grid fee and platform fees.
 	PricePerKwh int64 `protobuf:"varint,7,opt,name=price_per_kwh,json=pricePerKwh,proto3" json:"price_per_kwh,omitempty"`
 	// True on the buy order's last fill: whatever is left of its reservation is
 	// returned to the buyer in the same transaction.
 	BuyOrderFinal bool `protobuf:"varint,8,opt,name=buy_order_final,json=buyOrderFinal,proto3" json:"buy_order_final,omitempty"`
 	// Picks the seller's fee rate: the one in effect at this time.
-	ExecutedAt    *timestamppb.Timestamp `protobuf:"bytes,9,opt,name=executed_at,json=executedAt,proto3" json:"executed_at,omitempty"`
+	ExecutedAt *timestamppb.Timestamp `protobuf:"bytes,9,opt,name=executed_at,json=executedAt,proto3" json:"executed_at,omitempty"`
+	// Grid transfer rate applied by the Matching Engine at execution,
+	// in LKR minor units per kWh. Zero is valid.
+	GridFeePerKwh int64 `protobuf:"varint,10,opt,name=grid_fee_per_kwh,json=gridFeePerKwh,proto3" json:"grid_fee_per_kwh,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -486,17 +490,27 @@ func (x *SettleTradeRequest) GetExecutedAt() *timestamppb.Timestamp {
 	return nil
 }
 
+func (x *SettleTradeRequest) GetGridFeePerKwh() int64 {
+	if x != nil {
+		return x.GridFeePerKwh
+	}
+	return 0
+}
+
 type SettleTradeResponse struct {
-	state                  protoimpl.MessageState `protogen:"open.v1"`
-	SettlementId           string                 `protobuf:"bytes,1,opt,name=settlement_id,json=settlementId,proto3" json:"settlement_id,omitempty"`
-	TradeValue             int64                  `protobuf:"varint,2,opt,name=trade_value,json=tradeValue,proto3" json:"trade_value,omitempty"`
-	BuyerFee               int64                  `protobuf:"varint,3,opt,name=buyer_fee,json=buyerFee,proto3" json:"buyer_fee,omitempty"`
-	SellerFee              int64                  `protobuf:"varint,4,opt,name=seller_fee,json=sellerFee,proto3" json:"seller_fee,omitempty"`
-	BuyerReleasedRemainder int64                  `protobuf:"varint,5,opt,name=buyer_released_remainder,json=buyerReleasedRemainder,proto3" json:"buyer_released_remainder,omitempty"`
+	state        protoimpl.MessageState `protogen:"open.v1"`
+	SettlementId string                 `protobuf:"bytes,1,opt,name=settlement_id,json=settlementId,proto3" json:"settlement_id,omitempty"`
+	// Gross energy value before platform fees, excluding the grid fee.
+	TradeValue             int64 `protobuf:"varint,2,opt,name=trade_value,json=tradeValue,proto3" json:"trade_value,omitempty"`
+	BuyerFee               int64 `protobuf:"varint,3,opt,name=buyer_fee,json=buyerFee,proto3" json:"buyer_fee,omitempty"`
+	SellerFee              int64 `protobuf:"varint,4,opt,name=seller_fee,json=sellerFee,proto3" json:"seller_fee,omitempty"`
+	BuyerReleasedRemainder int64 `protobuf:"varint,5,opt,name=buyer_released_remainder,json=buyerReleasedRemainder,proto3" json:"buyer_released_remainder,omitempty"`
 	// True when this trade was already settled, and these are the original amounts.
 	AlreadySettled bool `protobuf:"varint,6,opt,name=already_settled,json=alreadySettled,proto3" json:"already_settled,omitempty"`
-	unknownFields  protoimpl.UnknownFields
-	sizeCache      protoimpl.SizeCache
+	// Grid fee charged for this fill in LKR minor units.
+	GridFeeAmount int64 `protobuf:"varint,7,opt,name=grid_fee_amount,json=gridFeeAmount,proto3" json:"grid_fee_amount,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
 }
 
 func (x *SettleTradeResponse) Reset() {
@@ -571,6 +585,13 @@ func (x *SettleTradeResponse) GetAlreadySettled() bool {
 	return false
 }
 
+func (x *SettleTradeResponse) GetGridFeeAmount() int64 {
+	if x != nil {
+		return x.GridFeeAmount
+	}
+	return 0
+}
+
 var File_gridx_billing_v1_order_billing_proto protoreflect.FileDescriptor
 
 const file_gridx_billing_v1_order_billing_proto_rawDesc = "" +
@@ -593,7 +614,7 @@ const file_gridx_billing_v1_order_billing_proto_rawDesc = "" +
 	"\border_id\x18\x01 \x01(\tR\aorderId\x127\n" +
 	"\x06reason\x18\x02 \x01(\x0e2\x1f.gridx.billing.v1.ReleaseReasonR\x06reason\"E\n" +
 	"\x1aReleaseReservationResponse\x12'\n" +
-	"\x0freleased_amount\x18\x01 \x01(\x03R\x0ereleasedAmount\"\xdf\x02\n" +
+	"\x0freleased_amount\x18\x01 \x01(\x03R\x0ereleasedAmount\"\x88\x03\n" +
 	"\x12SettleTradeRequest\x12\x19\n" +
 	"\btrade_id\x18\x01 \x01(\tR\atradeId\x12 \n" +
 	"\fbuy_order_id\x18\x02 \x01(\tR\n" +
@@ -605,7 +626,9 @@ const file_gridx_billing_v1_order_billing_proto_rawDesc = "" +
 	"\rprice_per_kwh\x18\a \x01(\x03R\vpricePerKwh\x12&\n" +
 	"\x0fbuy_order_final\x18\b \x01(\bR\rbuyOrderFinal\x12;\n" +
 	"\vexecuted_at\x18\t \x01(\v2\x1a.google.protobuf.TimestampR\n" +
-	"executedAt\"\xfa\x01\n" +
+	"executedAt\x12'\n" +
+	"\x10grid_fee_per_kwh\x18\n" +
+	" \x01(\x03R\rgridFeePerKwh\"\xa2\x02\n" +
 	"\x13SettleTradeResponse\x12#\n" +
 	"\rsettlement_id\x18\x01 \x01(\tR\fsettlementId\x12\x1f\n" +
 	"\vtrade_value\x18\x02 \x01(\x03R\n" +
@@ -614,7 +637,8 @@ const file_gridx_billing_v1_order_billing_proto_rawDesc = "" +
 	"\n" +
 	"seller_fee\x18\x04 \x01(\x03R\tsellerFee\x128\n" +
 	"\x18buyer_released_remainder\x18\x05 \x01(\x03R\x16buyerReleasedRemainder\x12'\n" +
-	"\x0falready_settled\x18\x06 \x01(\bR\x0ealreadySettled*T\n" +
+	"\x0falready_settled\x18\x06 \x01(\bR\x0ealreadySettled\x12&\n" +
+	"\x0fgrid_fee_amount\x18\a \x01(\x03R\rgridFeeAmount*T\n" +
 	"\tOrderType\x12\x1a\n" +
 	"\x16ORDER_TYPE_UNSPECIFIED\x10\x00\x12\x14\n" +
 	"\x10ORDER_TYPE_LIMIT\x10\x01\x12\x15\n" +
