@@ -37,6 +37,7 @@ const (
 	AuthService_ResendOtp_FullMethodName            = "/gridx.auth.v1.AuthService/ResendOtp"
 	AuthService_SubmitKyc_FullMethodName            = "/gridx.auth.v1.AuthService/SubmitKyc"
 	AuthService_ExtractKycNicOcr_FullMethodName     = "/gridx.auth.v1.AuthService/ExtractKycNicOcr"
+	AuthService_GetKycSubmission_FullMethodName     = "/gridx.auth.v1.AuthService/GetKycSubmission"
 	AuthService_RefreshToken_FullMethodName         = "/gridx.auth.v1.AuthService/RefreshToken"
 	AuthService_LoginWithGoogle_FullMethodName      = "/gridx.auth.v1.AuthService/LoginWithGoogle"
 )
@@ -63,6 +64,7 @@ type AuthServiceClient interface {
 	ResendOtp(ctx context.Context, in *ResendOtpRequest, opts ...grpc.CallOption) (*ResendOtpResponse, error)
 	SubmitKyc(ctx context.Context, in *SubmitKycRequest, opts ...grpc.CallOption) (*SubmitKycResponse, error)
 	ExtractKycNicOcr(ctx context.Context, in *ExtractKycNicOcrRequest, opts ...grpc.CallOption) (*ExtractKycNicOcrResponse, error)
+	GetKycSubmission(ctx context.Context, in *GetKycSubmissionRequest, opts ...grpc.CallOption) (*GetKycSubmissionResponse, error)
 	RefreshToken(ctx context.Context, in *RefreshTokenRequest, opts ...grpc.CallOption) (*RefreshTokenResponse, error)
 	LoginWithGoogle(ctx context.Context, in *LoginWithGoogleRequest, opts ...grpc.CallOption) (*LoginWithGoogleResponse, error)
 }
@@ -255,6 +257,16 @@ func (c *authServiceClient) ExtractKycNicOcr(ctx context.Context, in *ExtractKyc
 	return out, nil
 }
 
+func (c *authServiceClient) GetKycSubmission(ctx context.Context, in *GetKycSubmissionRequest, opts ...grpc.CallOption) (*GetKycSubmissionResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(GetKycSubmissionResponse)
+	err := c.cc.Invoke(ctx, AuthService_GetKycSubmission_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 func (c *authServiceClient) RefreshToken(ctx context.Context, in *RefreshTokenRequest, opts ...grpc.CallOption) (*RefreshTokenResponse, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(RefreshTokenResponse)
@@ -297,6 +309,7 @@ type AuthServiceServer interface {
 	ResendOtp(context.Context, *ResendOtpRequest) (*ResendOtpResponse, error)
 	SubmitKyc(context.Context, *SubmitKycRequest) (*SubmitKycResponse, error)
 	ExtractKycNicOcr(context.Context, *ExtractKycNicOcrRequest) (*ExtractKycNicOcrResponse, error)
+	GetKycSubmission(context.Context, *GetKycSubmissionRequest) (*GetKycSubmissionResponse, error)
 	RefreshToken(context.Context, *RefreshTokenRequest) (*RefreshTokenResponse, error)
 	LoginWithGoogle(context.Context, *LoginWithGoogleRequest) (*LoginWithGoogleResponse, error)
 	mustEmbedUnimplementedAuthServiceServer()
@@ -362,6 +375,9 @@ func (UnimplementedAuthServiceServer) SubmitKyc(context.Context, *SubmitKycReque
 }
 func (UnimplementedAuthServiceServer) ExtractKycNicOcr(context.Context, *ExtractKycNicOcrRequest) (*ExtractKycNicOcrResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method ExtractKycNicOcr not implemented")
+}
+func (UnimplementedAuthServiceServer) GetKycSubmission(context.Context, *GetKycSubmissionRequest) (*GetKycSubmissionResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method GetKycSubmission not implemented")
 }
 func (UnimplementedAuthServiceServer) RefreshToken(context.Context, *RefreshTokenRequest) (*RefreshTokenResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method RefreshToken not implemented")
@@ -714,6 +730,24 @@ func _AuthService_ExtractKycNicOcr_Handler(srv interface{}, ctx context.Context,
 	return interceptor(ctx, in, info, handler)
 }
 
+func _AuthService_GetKycSubmission_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(GetKycSubmissionRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(AuthServiceServer).GetKycSubmission(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: AuthService_GetKycSubmission_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(AuthServiceServer).GetKycSubmission(ctx, req.(*GetKycSubmissionRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 func _AuthService_RefreshToken_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
 	in := new(RefreshTokenRequest)
 	if err := dec(in); err != nil {
@@ -828,6 +862,10 @@ var AuthService_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "ExtractKycNicOcr",
 			Handler:    _AuthService_ExtractKycNicOcr_Handler,
+		},
+		{
+			MethodName: "GetKycSubmission",
+			Handler:    _AuthService_GetKycSubmission_Handler,
 		},
 		{
 			MethodName: "RefreshToken",

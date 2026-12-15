@@ -2223,6 +2223,86 @@ func (x *ExtractKycNicOcrResponse) GetNicNumber() string {
 	return ""
 }
 
+type GetKycSubmissionRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *GetKycSubmissionRequest) Reset() {
+	*x = GetKycSubmissionRequest{}
+	mi := &file_gridx_auth_v1_auth_proto_msgTypes[40]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *GetKycSubmissionRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*GetKycSubmissionRequest) ProtoMessage() {}
+
+func (x *GetKycSubmissionRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_gridx_auth_v1_auth_proto_msgTypes[40]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use GetKycSubmissionRequest.ProtoReflect.Descriptor instead.
+func (*GetKycSubmissionRequest) Descriptor() ([]byte, []int) {
+	return file_gridx_auth_v1_auth_proto_rawDescGZIP(), []int{40}
+}
+
+type GetKycSubmissionResponse struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Submission    *KycSubmission         `protobuf:"bytes,1,opt,name=submission,proto3" json:"submission,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *GetKycSubmissionResponse) Reset() {
+	*x = GetKycSubmissionResponse{}
+	mi := &file_gridx_auth_v1_auth_proto_msgTypes[41]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *GetKycSubmissionResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*GetKycSubmissionResponse) ProtoMessage() {}
+
+func (x *GetKycSubmissionResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_gridx_auth_v1_auth_proto_msgTypes[41]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use GetKycSubmissionResponse.ProtoReflect.Descriptor instead.
+func (*GetKycSubmissionResponse) Descriptor() ([]byte, []int) {
+	return file_gridx_auth_v1_auth_proto_rawDescGZIP(), []int{41}
+}
+
+func (x *GetKycSubmissionResponse) GetSubmission() *KycSubmission {
+	if x != nil {
+		return x.Submission
+	}
+	return nil
+}
+
 type LoginWithGoogleRequest struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	Code          string                 `protobuf:"bytes,1,opt,name=code,proto3" json:"code,omitempty"`
@@ -2235,7 +2315,7 @@ type LoginWithGoogleRequest struct {
 
 func (x *LoginWithGoogleRequest) Reset() {
 	*x = LoginWithGoogleRequest{}
-	mi := &file_gridx_auth_v1_auth_proto_msgTypes[40]
+	mi := &file_gridx_auth_v1_auth_proto_msgTypes[42]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2247,7 +2327,7 @@ func (x *LoginWithGoogleRequest) String() string {
 func (*LoginWithGoogleRequest) ProtoMessage() {}
 
 func (x *LoginWithGoogleRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_gridx_auth_v1_auth_proto_msgTypes[40]
+	mi := &file_gridx_auth_v1_auth_proto_msgTypes[42]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2260,7 +2340,7 @@ func (x *LoginWithGoogleRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use LoginWithGoogleRequest.ProtoReflect.Descriptor instead.
 func (*LoginWithGoogleRequest) Descriptor() ([]byte, []int) {
-	return file_gridx_auth_v1_auth_proto_rawDescGZIP(), []int{40}
+	return file_gridx_auth_v1_auth_proto_rawDescGZIP(), []int{42}
 }
 
 func (x *LoginWithGoogleRequest) GetCode() string {
@@ -2305,7 +2385,7 @@ type LoginWithGoogleResponse struct {
 
 func (x *LoginWithGoogleResponse) Reset() {
 	*x = LoginWithGoogleResponse{}
-	mi := &file_gridx_auth_v1_auth_proto_msgTypes[41]
+	mi := &file_gridx_auth_v1_auth_proto_msgTypes[43]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2317,7 +2397,7 @@ func (x *LoginWithGoogleResponse) String() string {
 func (*LoginWithGoogleResponse) ProtoMessage() {}
 
 func (x *LoginWithGoogleResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_gridx_auth_v1_auth_proto_msgTypes[41]
+	mi := &file_gridx_auth_v1_auth_proto_msgTypes[43]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2330,7 +2410,7 @@ func (x *LoginWithGoogleResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use LoginWithGoogleResponse.ProtoReflect.Descriptor instead.
 func (*LoginWithGoogleResponse) Descriptor() ([]byte, []int) {
-	return file_gridx_auth_v1_auth_proto_rawDescGZIP(), []int{41}
+	return file_gridx_auth_v1_auth_proto_rawDescGZIP(), []int{43}
 }
 
 func (x *LoginWithGoogleResponse) GetUserId() string {
@@ -2528,7 +2608,12 @@ const file_gridx_auth_v1_auth_proto_rawDesc = "" +
 	"\tfull_name\x18\x01 \x01(\tR\bfullName\x125\n" +
 	"\rdate_of_birth\x18\x02 \x01(\v2\x11.google.type.DateR\vdateOfBirth\x12\x1d\n" +
 	"\n" +
-	"nic_number\x18\x03 \x01(\tR\tnicNumber\"\x8a\x01\n" +
+	"nic_number\x18\x03 \x01(\tR\tnicNumber\"\x19\n" +
+	"\x17GetKycSubmissionRequest\"X\n" +
+	"\x18GetKycSubmissionResponse\x12<\n" +
+	"\n" +
+	"submission\x18\x01 \x01(\v2\x1c.gridx.auth.v1.KycSubmissionR\n" +
+	"submission\"\x8a\x01\n" +
 	"\x16LoginWithGoogleRequest\x12\x12\n" +
 	"\x04code\x18\x01 \x01(\tR\x04code\x12#\n" +
 	"\rcode_verifier\x18\x02 \x01(\tR\fcodeVerifier\x12!\n" +
@@ -2546,7 +2631,7 @@ const file_gridx_auth_v1_auth_proto_rawDesc = "" +
 	"\x15KYC_STATE_UNSPECIFIED\x10\x00\x12\x15\n" +
 	"\x11KYC_STATE_PENDING\x10\x01\x12\x16\n" +
 	"\x12KYC_STATE_VERIFIED\x10\x02\x12\x16\n" +
-	"\x12KYC_STATE_REJECTED\x10\x032\x90\x0e\n" +
+	"\x12KYC_STATE_REJECTED\x10\x032\xf5\x0e\n" +
 	"\vAuthService\x12K\n" +
 	"\bRegister\x12\x1e.gridx.auth.v1.RegisterRequest\x1a\x1f.gridx.auth.v1.RegisterResponse\x12B\n" +
 	"\x05Login\x12\x1b.gridx.auth.v1.LoginRequest\x1a\x1c.gridx.auth.v1.LoginResponse\x12E\n" +
@@ -2566,7 +2651,8 @@ const file_gridx_auth_v1_auth_proto_rawDesc = "" +
 	"\vVerifyEmail\x12!.gridx.auth.v1.VerifyEmailRequest\x1a\".gridx.auth.v1.VerifyEmailResponse\x12N\n" +
 	"\tResendOtp\x12\x1f.gridx.auth.v1.ResendOtpRequest\x1a .gridx.auth.v1.ResendOtpResponse\x12N\n" +
 	"\tSubmitKyc\x12\x1f.gridx.auth.v1.SubmitKycRequest\x1a .gridx.auth.v1.SubmitKycResponse\x12c\n" +
-	"\x10ExtractKycNicOcr\x12&.gridx.auth.v1.ExtractKycNicOcrRequest\x1a'.gridx.auth.v1.ExtractKycNicOcrResponse\x12W\n" +
+	"\x10ExtractKycNicOcr\x12&.gridx.auth.v1.ExtractKycNicOcrRequest\x1a'.gridx.auth.v1.ExtractKycNicOcrResponse\x12c\n" +
+	"\x10GetKycSubmission\x12&.gridx.auth.v1.GetKycSubmissionRequest\x1a'.gridx.auth.v1.GetKycSubmissionResponse\x12W\n" +
 	"\fRefreshToken\x12\".gridx.auth.v1.RefreshTokenRequest\x1a#.gridx.auth.v1.RefreshTokenResponse\x12`\n" +
 	"\x0fLoginWithGoogle\x12%.gridx.auth.v1.LoginWithGoogleRequest\x1a&.gridx.auth.v1.LoginWithGoogleResponseBKZIgithub.com/p2p-energy-trading-platform/go-sdk/v2/gen/gridx/auth/v1;authv1b\x06proto3"
 
@@ -2583,7 +2669,7 @@ func file_gridx_auth_v1_auth_proto_rawDescGZIP() []byte {
 }
 
 var file_gridx_auth_v1_auth_proto_enumTypes = make([]protoimpl.EnumInfo, 1)
-var file_gridx_auth_v1_auth_proto_msgTypes = make([]protoimpl.MessageInfo, 42)
+var file_gridx_auth_v1_auth_proto_msgTypes = make([]protoimpl.MessageInfo, 44)
 var file_gridx_auth_v1_auth_proto_goTypes = []any{
 	(KycState)(0),                        // 0: gridx.auth.v1.KycState
 	(*RegisterRequest)(nil),              // 1: gridx.auth.v1.RegisterRequest
@@ -2626,71 +2712,76 @@ var file_gridx_auth_v1_auth_proto_goTypes = []any{
 	(*KycSubmission)(nil),                // 38: gridx.auth.v1.KycSubmission
 	(*ExtractKycNicOcrRequest)(nil),      // 39: gridx.auth.v1.ExtractKycNicOcrRequest
 	(*ExtractKycNicOcrResponse)(nil),     // 40: gridx.auth.v1.ExtractKycNicOcrResponse
-	(*LoginWithGoogleRequest)(nil),       // 41: gridx.auth.v1.LoginWithGoogleRequest
-	(*LoginWithGoogleResponse)(nil),      // 42: gridx.auth.v1.LoginWithGoogleResponse
-	(*timestamppb.Timestamp)(nil),        // 43: google.protobuf.Timestamp
-	(*date.Date)(nil),                    // 44: google.type.Date
+	(*GetKycSubmissionRequest)(nil),      // 41: gridx.auth.v1.GetKycSubmissionRequest
+	(*GetKycSubmissionResponse)(nil),     // 42: gridx.auth.v1.GetKycSubmissionResponse
+	(*LoginWithGoogleRequest)(nil),       // 43: gridx.auth.v1.LoginWithGoogleRequest
+	(*LoginWithGoogleResponse)(nil),      // 44: gridx.auth.v1.LoginWithGoogleResponse
+	(*timestamppb.Timestamp)(nil),        // 45: google.protobuf.Timestamp
+	(*date.Date)(nil),                    // 46: google.type.Date
 }
 var file_gridx_auth_v1_auth_proto_depIdxs = []int32{
-	43, // 0: gridx.auth.v1.RegisterResponse.created_at_time:type_name -> google.protobuf.Timestamp
-	43, // 1: gridx.auth.v1.UserProfile.created_at_time:type_name -> google.protobuf.Timestamp
+	45, // 0: gridx.auth.v1.RegisterResponse.created_at_time:type_name -> google.protobuf.Timestamp
+	45, // 1: gridx.auth.v1.UserProfile.created_at_time:type_name -> google.protobuf.Timestamp
 	13, // 2: gridx.auth.v1.GetProfileResponse.profile:type_name -> gridx.auth.v1.UserProfile
 	13, // 3: gridx.auth.v1.UpdateProfileResponse.profile:type_name -> gridx.auth.v1.UserProfile
 	13, // 4: gridx.auth.v1.VerifyEmailChangeResponse.profile:type_name -> gridx.auth.v1.UserProfile
 	0,  // 5: gridx.auth.v1.GetUserResponse.kyc_state:type_name -> gridx.auth.v1.KycState
-	44, // 6: gridx.auth.v1.SubmitKycRequest.date_of_birth:type_name -> google.type.Date
+	46, // 6: gridx.auth.v1.SubmitKycRequest.date_of_birth:type_name -> google.type.Date
 	38, // 7: gridx.auth.v1.SubmitKycResponse.submission:type_name -> gridx.auth.v1.KycSubmission
-	44, // 8: gridx.auth.v1.KycSubmission.date_of_birth:type_name -> google.type.Date
+	46, // 8: gridx.auth.v1.KycSubmission.date_of_birth:type_name -> google.type.Date
 	0,  // 9: gridx.auth.v1.KycSubmission.state:type_name -> gridx.auth.v1.KycState
-	43, // 10: gridx.auth.v1.KycSubmission.verified_at:type_name -> google.protobuf.Timestamp
-	43, // 11: gridx.auth.v1.KycSubmission.created_at:type_name -> google.protobuf.Timestamp
-	43, // 12: gridx.auth.v1.KycSubmission.updated_at:type_name -> google.protobuf.Timestamp
-	44, // 13: gridx.auth.v1.ExtractKycNicOcrResponse.date_of_birth:type_name -> google.type.Date
-	1,  // 14: gridx.auth.v1.AuthService.Register:input_type -> gridx.auth.v1.RegisterRequest
-	3,  // 15: gridx.auth.v1.AuthService.Login:input_type -> gridx.auth.v1.LoginRequest
-	7,  // 16: gridx.auth.v1.AuthService.Logout:input_type -> gridx.auth.v1.LogoutRequest
-	9,  // 17: gridx.auth.v1.AuthService.LogoutAll:input_type -> gridx.auth.v1.LogoutAllRequest
-	11, // 18: gridx.auth.v1.AuthService.CreateKycUploadUrl:input_type -> gridx.auth.v1.CreateKycUploadUrlRequest
-	14, // 19: gridx.auth.v1.AuthService.GetProfile:input_type -> gridx.auth.v1.GetProfileRequest
-	16, // 20: gridx.auth.v1.AuthService.UpdateProfile:input_type -> gridx.auth.v1.UpdateProfileRequest
-	18, // 21: gridx.auth.v1.AuthService.ChangePassword:input_type -> gridx.auth.v1.ChangePasswordRequest
-	20, // 22: gridx.auth.v1.AuthService.RequestPasswordReset:input_type -> gridx.auth.v1.RequestPasswordResetRequest
-	22, // 23: gridx.auth.v1.AuthService.ResetPassword:input_type -> gridx.auth.v1.ResetPasswordRequest
-	24, // 24: gridx.auth.v1.AuthService.RequestEmailChange:input_type -> gridx.auth.v1.RequestEmailChangeRequest
-	26, // 25: gridx.auth.v1.AuthService.VerifyEmailChange:input_type -> gridx.auth.v1.VerifyEmailChangeRequest
-	32, // 26: gridx.auth.v1.AuthService.GetUser:input_type -> gridx.auth.v1.GetUserRequest
-	34, // 27: gridx.auth.v1.AuthService.CheckPermission:input_type -> gridx.auth.v1.CheckPermissionRequest
-	28, // 28: gridx.auth.v1.AuthService.VerifyEmail:input_type -> gridx.auth.v1.VerifyEmailRequest
-	30, // 29: gridx.auth.v1.AuthService.ResendOtp:input_type -> gridx.auth.v1.ResendOtpRequest
-	36, // 30: gridx.auth.v1.AuthService.SubmitKyc:input_type -> gridx.auth.v1.SubmitKycRequest
-	39, // 31: gridx.auth.v1.AuthService.ExtractKycNicOcr:input_type -> gridx.auth.v1.ExtractKycNicOcrRequest
-	5,  // 32: gridx.auth.v1.AuthService.RefreshToken:input_type -> gridx.auth.v1.RefreshTokenRequest
-	41, // 33: gridx.auth.v1.AuthService.LoginWithGoogle:input_type -> gridx.auth.v1.LoginWithGoogleRequest
-	2,  // 34: gridx.auth.v1.AuthService.Register:output_type -> gridx.auth.v1.RegisterResponse
-	4,  // 35: gridx.auth.v1.AuthService.Login:output_type -> gridx.auth.v1.LoginResponse
-	8,  // 36: gridx.auth.v1.AuthService.Logout:output_type -> gridx.auth.v1.LogoutResponse
-	10, // 37: gridx.auth.v1.AuthService.LogoutAll:output_type -> gridx.auth.v1.LogoutAllResponse
-	12, // 38: gridx.auth.v1.AuthService.CreateKycUploadUrl:output_type -> gridx.auth.v1.CreateKycUploadUrlResponse
-	15, // 39: gridx.auth.v1.AuthService.GetProfile:output_type -> gridx.auth.v1.GetProfileResponse
-	17, // 40: gridx.auth.v1.AuthService.UpdateProfile:output_type -> gridx.auth.v1.UpdateProfileResponse
-	19, // 41: gridx.auth.v1.AuthService.ChangePassword:output_type -> gridx.auth.v1.ChangePasswordResponse
-	21, // 42: gridx.auth.v1.AuthService.RequestPasswordReset:output_type -> gridx.auth.v1.RequestPasswordResetResponse
-	23, // 43: gridx.auth.v1.AuthService.ResetPassword:output_type -> gridx.auth.v1.ResetPasswordResponse
-	25, // 44: gridx.auth.v1.AuthService.RequestEmailChange:output_type -> gridx.auth.v1.RequestEmailChangeResponse
-	27, // 45: gridx.auth.v1.AuthService.VerifyEmailChange:output_type -> gridx.auth.v1.VerifyEmailChangeResponse
-	33, // 46: gridx.auth.v1.AuthService.GetUser:output_type -> gridx.auth.v1.GetUserResponse
-	35, // 47: gridx.auth.v1.AuthService.CheckPermission:output_type -> gridx.auth.v1.CheckPermissionResponse
-	29, // 48: gridx.auth.v1.AuthService.VerifyEmail:output_type -> gridx.auth.v1.VerifyEmailResponse
-	31, // 49: gridx.auth.v1.AuthService.ResendOtp:output_type -> gridx.auth.v1.ResendOtpResponse
-	37, // 50: gridx.auth.v1.AuthService.SubmitKyc:output_type -> gridx.auth.v1.SubmitKycResponse
-	40, // 51: gridx.auth.v1.AuthService.ExtractKycNicOcr:output_type -> gridx.auth.v1.ExtractKycNicOcrResponse
-	6,  // 52: gridx.auth.v1.AuthService.RefreshToken:output_type -> gridx.auth.v1.RefreshTokenResponse
-	42, // 53: gridx.auth.v1.AuthService.LoginWithGoogle:output_type -> gridx.auth.v1.LoginWithGoogleResponse
-	34, // [34:54] is the sub-list for method output_type
-	14, // [14:34] is the sub-list for method input_type
-	14, // [14:14] is the sub-list for extension type_name
-	14, // [14:14] is the sub-list for extension extendee
-	0,  // [0:14] is the sub-list for field type_name
+	45, // 10: gridx.auth.v1.KycSubmission.verified_at:type_name -> google.protobuf.Timestamp
+	45, // 11: gridx.auth.v1.KycSubmission.created_at:type_name -> google.protobuf.Timestamp
+	45, // 12: gridx.auth.v1.KycSubmission.updated_at:type_name -> google.protobuf.Timestamp
+	46, // 13: gridx.auth.v1.ExtractKycNicOcrResponse.date_of_birth:type_name -> google.type.Date
+	38, // 14: gridx.auth.v1.GetKycSubmissionResponse.submission:type_name -> gridx.auth.v1.KycSubmission
+	1,  // 15: gridx.auth.v1.AuthService.Register:input_type -> gridx.auth.v1.RegisterRequest
+	3,  // 16: gridx.auth.v1.AuthService.Login:input_type -> gridx.auth.v1.LoginRequest
+	7,  // 17: gridx.auth.v1.AuthService.Logout:input_type -> gridx.auth.v1.LogoutRequest
+	9,  // 18: gridx.auth.v1.AuthService.LogoutAll:input_type -> gridx.auth.v1.LogoutAllRequest
+	11, // 19: gridx.auth.v1.AuthService.CreateKycUploadUrl:input_type -> gridx.auth.v1.CreateKycUploadUrlRequest
+	14, // 20: gridx.auth.v1.AuthService.GetProfile:input_type -> gridx.auth.v1.GetProfileRequest
+	16, // 21: gridx.auth.v1.AuthService.UpdateProfile:input_type -> gridx.auth.v1.UpdateProfileRequest
+	18, // 22: gridx.auth.v1.AuthService.ChangePassword:input_type -> gridx.auth.v1.ChangePasswordRequest
+	20, // 23: gridx.auth.v1.AuthService.RequestPasswordReset:input_type -> gridx.auth.v1.RequestPasswordResetRequest
+	22, // 24: gridx.auth.v1.AuthService.ResetPassword:input_type -> gridx.auth.v1.ResetPasswordRequest
+	24, // 25: gridx.auth.v1.AuthService.RequestEmailChange:input_type -> gridx.auth.v1.RequestEmailChangeRequest
+	26, // 26: gridx.auth.v1.AuthService.VerifyEmailChange:input_type -> gridx.auth.v1.VerifyEmailChangeRequest
+	32, // 27: gridx.auth.v1.AuthService.GetUser:input_type -> gridx.auth.v1.GetUserRequest
+	34, // 28: gridx.auth.v1.AuthService.CheckPermission:input_type -> gridx.auth.v1.CheckPermissionRequest
+	28, // 29: gridx.auth.v1.AuthService.VerifyEmail:input_type -> gridx.auth.v1.VerifyEmailRequest
+	30, // 30: gridx.auth.v1.AuthService.ResendOtp:input_type -> gridx.auth.v1.ResendOtpRequest
+	36, // 31: gridx.auth.v1.AuthService.SubmitKyc:input_type -> gridx.auth.v1.SubmitKycRequest
+	39, // 32: gridx.auth.v1.AuthService.ExtractKycNicOcr:input_type -> gridx.auth.v1.ExtractKycNicOcrRequest
+	41, // 33: gridx.auth.v1.AuthService.GetKycSubmission:input_type -> gridx.auth.v1.GetKycSubmissionRequest
+	5,  // 34: gridx.auth.v1.AuthService.RefreshToken:input_type -> gridx.auth.v1.RefreshTokenRequest
+	43, // 35: gridx.auth.v1.AuthService.LoginWithGoogle:input_type -> gridx.auth.v1.LoginWithGoogleRequest
+	2,  // 36: gridx.auth.v1.AuthService.Register:output_type -> gridx.auth.v1.RegisterResponse
+	4,  // 37: gridx.auth.v1.AuthService.Login:output_type -> gridx.auth.v1.LoginResponse
+	8,  // 38: gridx.auth.v1.AuthService.Logout:output_type -> gridx.auth.v1.LogoutResponse
+	10, // 39: gridx.auth.v1.AuthService.LogoutAll:output_type -> gridx.auth.v1.LogoutAllResponse
+	12, // 40: gridx.auth.v1.AuthService.CreateKycUploadUrl:output_type -> gridx.auth.v1.CreateKycUploadUrlResponse
+	15, // 41: gridx.auth.v1.AuthService.GetProfile:output_type -> gridx.auth.v1.GetProfileResponse
+	17, // 42: gridx.auth.v1.AuthService.UpdateProfile:output_type -> gridx.auth.v1.UpdateProfileResponse
+	19, // 43: gridx.auth.v1.AuthService.ChangePassword:output_type -> gridx.auth.v1.ChangePasswordResponse
+	21, // 44: gridx.auth.v1.AuthService.RequestPasswordReset:output_type -> gridx.auth.v1.RequestPasswordResetResponse
+	23, // 45: gridx.auth.v1.AuthService.ResetPassword:output_type -> gridx.auth.v1.ResetPasswordResponse
+	25, // 46: gridx.auth.v1.AuthService.RequestEmailChange:output_type -> gridx.auth.v1.RequestEmailChangeResponse
+	27, // 47: gridx.auth.v1.AuthService.VerifyEmailChange:output_type -> gridx.auth.v1.VerifyEmailChangeResponse
+	33, // 48: gridx.auth.v1.AuthService.GetUser:output_type -> gridx.auth.v1.GetUserResponse
+	35, // 49: gridx.auth.v1.AuthService.CheckPermission:output_type -> gridx.auth.v1.CheckPermissionResponse
+	29, // 50: gridx.auth.v1.AuthService.VerifyEmail:output_type -> gridx.auth.v1.VerifyEmailResponse
+	31, // 51: gridx.auth.v1.AuthService.ResendOtp:output_type -> gridx.auth.v1.ResendOtpResponse
+	37, // 52: gridx.auth.v1.AuthService.SubmitKyc:output_type -> gridx.auth.v1.SubmitKycResponse
+	40, // 53: gridx.auth.v1.AuthService.ExtractKycNicOcr:output_type -> gridx.auth.v1.ExtractKycNicOcrResponse
+	42, // 54: gridx.auth.v1.AuthService.GetKycSubmission:output_type -> gridx.auth.v1.GetKycSubmissionResponse
+	6,  // 55: gridx.auth.v1.AuthService.RefreshToken:output_type -> gridx.auth.v1.RefreshTokenResponse
+	44, // 56: gridx.auth.v1.AuthService.LoginWithGoogle:output_type -> gridx.auth.v1.LoginWithGoogleResponse
+	36, // [36:57] is the sub-list for method output_type
+	15, // [15:36] is the sub-list for method input_type
+	15, // [15:15] is the sub-list for extension type_name
+	15, // [15:15] is the sub-list for extension extendee
+	0,  // [0:15] is the sub-list for field type_name
 }
 
 func init() { file_gridx_auth_v1_auth_proto_init() }
@@ -2704,7 +2795,7 @@ func file_gridx_auth_v1_auth_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_gridx_auth_v1_auth_proto_rawDesc), len(file_gridx_auth_v1_auth_proto_rawDesc)),
 			NumEnums:      1,
-			NumMessages:   42,
+			NumMessages:   44,
 			NumExtensions: 0,
 			NumServices:   1,
 		},
